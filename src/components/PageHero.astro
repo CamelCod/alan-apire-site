@@ -1,11 +1,182 @@
 ---
-interface Props { title: string; eyebrow?: string; subtitle?: string; }
-const { title, eyebrow, subtitle } = Astro.props;
+export interface HeroImageSource {
+  srcBase: string;
+  widths: readonly number[];
+  fallbackWidth: number;
+  width: number;
+  height: number;
+  mobileSrcBase?: string;
+  alt?: string;
+  objectPosition?: string;
+  flipRtl?: boolean;
+  sizes?: string;
+  avif?: boolean;
+  caption?: string;
+}
+
+export interface HeroCta {
+  label: string;
+  href: string;
+  variant?: 'primary' | 'outline';
+  dataPartnerCta?: string;
+}
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  subtitle?: string;
+  lead?: string;
+  image?: HeroImageSource;
+  overlay?: boolean;
+  ctas?: readonly HeroCta[];
+  align?: 'start' | 'center';
+  theme?: 'light' | 'dark';
+}
+
+const {
+  title,
+  eyebrow,
+  subtitle,
+  lead,
+  image,
+  overlay = true,
+  ctas = [],
+  align = 'start',
+  theme = image ? 'dark' : 'light',
+} = Astro.props;
+
+const bodyCopy = lead ?? subtitle;
+const isDark = theme === 'dark';
+const isCentered = align === 'center';
+const sizes = image?.sizes ?? '100vw';
+const webpSrcset = image
+  ? image.widths.map((w) => `${image.srcBase}-${w}.webp ${w}w`).join(', ')
+  : '';
+const avifSrcset =
+  image && image.avif !== false
+    ? image.widths.map((w) => `${image.srcBase}-${w}.avif ${w}w`).join(', ')
+    : '';
 ---
-<section class="border-b border-[#e2e5eb] bg-[#faf9f6] py-16 sm:py-20">
-  <div class="container-page max-w-4xl">
-    {eyebrow && <p class="category-tag text-xs font-semibold text-[#64748b]">{eyebrow}</p>}
-    <h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0b1930] leading-tight">{title}</h1>
-    {subtitle && <p class="mt-4 text-base sm:text-lg text-[#475569] leading-relaxed">{subtitle}</p>}
+<section
+  class:list={[
+    'relative isolate overflow-x-clip border-b border-[#e2e5eb]',
+    isDark ? 'bg-[#0b1930] text-white' : 'bg-[#faf9f6] text-[#0b1930]',
+  ]}
+>
+  {image && (
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 overflow-hidden forced-colors:hidden"
+      aria-hidden={image.alt ? undefined : 'true'}
+    >
+      <picture>
+        {image.mobileSrcBase && (
+          <>
+            {image.avif !== false && (
+              <source
+                media="(max-width: 767px)"
+                type="image/avif"
+                srcset={`${image.mobileSrcBase}-640.avif 640w`}
+                sizes="100vw"
+              />
+            )}
+            <source
+              media="(max-width: 767px)"
+              type="image/webp"
+              srcset={`${image.mobileSrcBase}-640.webp 640w`}
+              sizes="100vw"
+            />
+          </>
+        )}
+        {avifSrcset && <source type="image/avif" srcset={avifSrcset} sizes={sizes} />}
+        <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+        <img
+          src={`${image.srcBase}-${image.fallbackWidth}.webp`}
+          srcset={webpSrcset}
+          sizes={sizes}
+          alt={image.alt ?? ''}
+          width={image.width}
+          height={image.height}
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+          class:list={[
+            'block h-full w-full object-cover',
+            image.objectPosition ?? 'object-center',
+            image.flipRtl !== false && 'rtl:-scale-x-100',
+          ]}
+        />
+      </picture>
+      {overlay && (
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b1930]/92 via-[#0b1930]/82 to-[#0b1930]/72 rtl:bg-gradient-to-l" />
+      )}
+    </div>
+  )}
+  <div
+    class:list={[
+      'container-page relative z-10',
+      isDark ? 'py-16 sm:py-24' : 'max-w-4xl py-16 sm:py-20',
+      isCentered && 'text-center',
+    ]}
+  >
+    <div
+      class:list={[
+        'hero-stagger',
+        image && !isCentered && 'max-w-2xl',
+        isCentered && 'mx-auto max-w-3xl',
+      ]}
+    >
+      {eyebrow && (
+        <p
+          class:list={[
+            isDark
+              ? 'border-s-2 border-[#b08d57] ps-4 text-sm font-medium text-slate-200'
+              : 'category-tag text-xs font-semibold text-[#64748b]',
+            isCentered && isDark && 'inline-block',
+          ]}
+        >
+          {eyebrow}
+        </p>
+      )}
+      <h1
+        class:list={[
+          isDark
+            ? 'mt-5 max-w-4xl text-white'
+            : 'mt-3 text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#0b1930] leading-tight',
+          isCentered && 'mx-auto',
+        ]}
+      >
+        {title}
+      </h1>
+      {bodyCopy && (
+        <p
+          class:list={[
+            isDark
+              ? 'mt-6 max-w-2xl text-lg leading-relaxed text-slate-200'
+              : 'mt-4 text-base sm:text-lg text-[#475569] leading-relaxed',
+            isCentered && 'mx-auto',
+          ]}
+        >
+          {bodyCopy}
+        </p>
+      )}
+      {ctas.length > 0 && (
+        <div class:list={['mt-8 flex flex-wrap gap-4', isCentered && 'justify-center']}>
+          {ctas.map((cta) => (
+            <a
+              class={cta.variant === 'outline' ? 'btn-outline' : 'btn-primary'}
+              data-partner-cta={cta.dataPartnerCta}
+              href={cta.href}
+            >
+              {cta.label}
+            </a>
+          ))}
+        </div>
+      )}
+      {image?.caption && (
+        <p class:list={['mt-6 text-xs text-slate-300', isCentered && 'mx-auto']}>
+          {image.caption}
+        </p>
+      )}
+    </div>
   </div>
 </section>

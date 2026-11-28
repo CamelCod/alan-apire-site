@@ -27,13 +27,24 @@ added to filenames, alt text or image captions.
 
 ## Hero background and localized Open Graph cards
 
-`public/brand/partner-hero-bg-{480,768,1024}.{avif,webp}` and `partner-network.webp` provide the
-16:9 (`480×270`, `768×432`, `1024×576`) translucent decorative background for the Home and Partner hero sections.
+`public/brand/partner-hero-bg-{480,768,1024}.{avif,webp}` and `partner-network.webp` provide the 16:9 (`480×270`, `768×432`, `1024×576`) decorative background for the Home and Partner hero sections.
+
+`public/brand/services-hero-bg-{640,1024,1376}.{avif,webp}` provide an original navy-and-brass CAD wireframe illustration (`640×360`, `1024×576`, `1376×768`) used as the decorative background for the Services hero section.
+
+`public/brand/about-hero-bg-{ltr,rtl}-{640,1024,1600}.{avif,webp}` and `about-hero-bg-mobile-{ltr,rtl}-640.{avif,webp}` (`640×280`, `1024×448`, `1600×700`, mobile `640×800`) — **original illustration** ("coordination" plan-set and section cut), authored 2026-11-28 via `node scripts/generate-hero-vectors.mjs` (Chrome SVG rasterization) and exported with `python3 scripts/prepare-partner-visuals.py` (Pillow AVIF/WebP).
+
+`public/brand/contact-hero-bg-{ltr,rtl}-{640,1024,1600}.{avif,webp}` and `contact-hero-bg-mobile-{ltr,rtl}-640.{avif,webp}` (`640×280`, `1024×448`, `1600×700`, mobile `640×800`) — **original illustration** ("handoff" isometric single-line pipe route and empty title block), authored 2026-11-28 via `node scripts/generate-hero-vectors.mjs` and exported with `python3 scripts/prepare-partner-visuals.py`.
+
+`public/brand/projects-hero-bg-{ltr,rtl}-{640,1024,1600}.{avif,webp}` and `projects-hero-bg-mobile-640.{avif,webp}` (`640×280`, `1024×448`, `1600×700`, mobile `640×800`) — **original illustration** ("experience" three generic system wireframes: thermal network, boiler plant, water supply), authored 2026-11-28 via `node scripts/generate-hero-vectors.mjs` and exported with `python3 scripts/prepare-partner-visuals.py`.
 
 `public/brand/og-{en,ar,ru}.png` (`1200×630` PNG) are localized Open Graph and Twitter (`summary_large_image`) cards rendered with self-hosted brand fonts, `public/brand/logo-mark.svg`, and the cleaned pump-hall blueprint (`scripts/visual-sources/assets/blueprint-pump-hall.png`). Reproduce with `node scripts/generate-og-images.mjs`.
 
-## Engineering capability & Dubai coordination visuals
+## Engineering capability & archived visual assets
 
-`public/images/engineering/{district-heating-pipes,boiler-plant-room,plate-heat-exchangers,buried-storage-tanks,mep-ducting}-{480,800}.{avif,webp}`, `dubai-mep-skyline-{480,768,1200}.{avif,webp}`, and `blueprint-pump-hall-{480,800}.{avif,webp}` are cleaned, cropped, and upscaled from owner-supplied engineering assets (`scripts/visual-sources/assets/`) for the Services/Capabilities, About, and Partner sections. These illustrate engineering systems and capabilities, not the Russian case studies above. Reproduce responsive exports with `python3 scripts/prepare-partner-visuals.py`.
+`public/images/engineering/{district-heating-pipes,boiler-plant-room,plate-heat-exchangers,buried-storage-tanks}-{480,800}.{avif,webp}` illustrate engineering systems and capabilities in the Services section (not the Russian case studies above).
+
+`public/images/engineering/services-environmental-studies-{480,800}.{avif,webp}` (`480×270`, `800×450`) — **original illustration** (site plan with monitoring points, flue stack, and baseline trend chart), authored 2026-11-28 via `node scripts/generate-hero-vectors.mjs` and exported with `python3 scripts/prepare-partner-visuals.py`. Replaces `mep-ducting` on the fifth Services card.
+
+`dubai-mep-skyline-{480,768,1200}.{avif,webp}`, `mep-ducting-{480,800}.{avif,webp}`, and `blueprint-pump-hall-{480,800}.{avif,webp}` remain retained in the repository unreferenced by public pages. Reproduce responsive exports with `python3 scripts/prepare-partner-visuals.py`.
 
 Mobbin is used for pattern references only. No Mobbin image is redistributed.
