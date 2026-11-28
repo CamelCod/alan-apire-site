@@ -1,0 +1,218 @@
+[
+  {
+    "locale": "en",
+    "page": "home",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1739,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "home",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 483,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "services",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1581,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "services",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 510,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "projects",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1430,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "projects",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 213,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "contact",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1358,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "contact",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 370,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "home",
+    "strategy": "mobile",
+    "perf": 98,
+    "lcpMs": 2347,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "home",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 571,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "services",
+    "strategy": "mobile",
+    "perf": 98,
+    "lcpMs": 2334,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "services",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 694,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "projects",
+    "strategy": "mobile",
+    "perf": 99,
+    "lcpMs": 2183,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "projects",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 212,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "contact",
+    "strategy": "mobile",
+    "perf": 99,
+    "lcpMs": 1955,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "contact",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 451,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "home",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1808,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "home",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 411,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "services",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1731,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "services",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 508,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "projects",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1808,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "projects",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 208,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "contact",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1430,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "contact",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 369,
+    "tbtMs": 0,
+    "cls": "0.000"
+  }
+]

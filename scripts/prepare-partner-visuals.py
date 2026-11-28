@@ -51,37 +51,6 @@ export_responsive(
     SERVICES_HERO_SIZES,
 )
 
-VECTOR_HERO_DESKTOP_MAP = [
-    ("about-coordination-ltr.png", "about-hero-bg-ltr"),
-    ("about-coordination-rtl.png", "about-hero-bg-rtl"),
-    ("contact-handoff-ltr.png", "contact-hero-bg-ltr"),
-    ("contact-handoff-rtl.png", "contact-hero-bg-rtl"),
-    ("projects-experience-ltr.png", "projects-hero-bg-ltr"),
-    ("projects-experience-rtl.png", "projects-hero-bg-rtl"),
-]
-for src_name, out_stem in VECTOR_HERO_DESKTOP_MAP:
-    export_responsive(
-        VECTOR_PREVIEWS / src_name,
-        BRAND,
-        out_stem,
-        VECTOR_DESKTOP_HERO_SIZES,
-    )
-
-VECTOR_HERO_MOBILE_MAP = [
-    ("about-coordination-mobile-ltr.png", "about-hero-bg-mobile-ltr"),
-    ("about-coordination-mobile-rtl.png", "about-hero-bg-mobile-rtl"),
-    ("contact-handoff-mobile-ltr.png", "contact-hero-bg-mobile-ltr"),
-    ("contact-handoff-mobile-rtl.png", "contact-hero-bg-mobile-rtl"),
-    ("projects-experience-mobile.png", "projects-hero-bg-mobile"),
-]
-for src_name, out_stem in VECTOR_HERO_MOBILE_MAP:
-    export_responsive(
-        VECTOR_PREVIEWS / src_name,
-        BRAND,
-        out_stem,
-        VECTOR_MOBILE_HERO_SIZES,
-    )
-
 export_responsive(
     VECTOR_PREVIEWS / "services-environmental-studies.png",
     ENG,
