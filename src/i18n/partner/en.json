@@ -20,26 +20,32 @@
   },
   "pages": {
     "home": {
+      "eyebrow": "Engineering documents for industrial projects, coordinated from Dubai",
       "title": "Industrial engineering for the UAE. One Dubai contact.",
       "summary": "Drawings, calculations, BOQ and technical documents for thermal networks, boiler plants, water and sewerage systems and environmental studies. An engineering team with design experience in these systems prepares them. Alanpire coordinates from Dubai."
     },
     "partner": {
+      "eyebrow": "For licensed UAE consultants and contractors",
       "title": "Add engineering capacity to the projects you win.",
       "summary": "Your client, your licence and your sign-off stay with you. Alanpire and the engineering team prepare the agreed drawings, calculations and documents for your review."
     },
     "about": {
+      "eyebrow": "Dubai coordination for OOO Energodiagnostika",
       "title": "Alanpire is the Dubai contact for an engineering design team.",
       "summary": "The engineers' experience comes from OOO Energodiagnostika (established 2001, Orenburg, Russia). It covers heat networks, boiler plants, water systems and environmental studies. Alanpire handles your brief, communication and document delivery in Dubai."
     },
     "services": {
+      "eyebrow": "Capability, not past UAE work",
       "title": "Engineering documents for industrial systems.",
       "summary": "Choose your system and project stage. Before work starts, we confirm the deliverables in writing, name the engineering team and set a delivery plan."
     },
     "projects": {
+      "eyebrow": "OOO Energodiagnostika design experience",
       "title": "Project experience from the engineering team.",
       "summary": "Projects in Russia across heat, water, industrial and environmental systems. Each case shows the team's role and the year. They are not contracts of the UAE company."
     },
     "contact": {
+      "eyebrow": "Project briefing and NDA requests",
       "title": "Tell us about your project.",
       "summary": "Give us the project type, location and timeline. Ask for an NDA before you send confidential documents."
     }
@@ -148,8 +154,10 @@
       "text": "Your licensed UAE consultant or contractor keeps approval and stamping."
     }
   ],
+  "aboutDubaiLabel": "Dubai coordination",
   "aboutDubaiTitle": "Alanpire in Dubai",
   "aboutDubaiText": "We handle your brief, scope, communication and delivery of the agreed documents. You deal with one contact in Dubai.",
+  "aboutTeamLabel": "Engineering team",
   "aboutTeamTitle": "The engineering team",
   "aboutTeamText": "The team's experience comes from OOO Energodiagnostika, established in 2001 in Orenburg, Russia. It covers heat networks, boiler plants, water systems and environmental studies. We name who prepares your work before it starts.",
   "teamTitle": "Meet the team",
@@ -165,8 +173,9 @@
     "Industrial boiler plant room with three packaged boilers and yellow gas piping.",
     "Industrial plate heat exchangers with stainless steel process piping and pumps.",
     "Twin horizontal cylindrical storage tanks installed in a concrete underground vault.",
-    "Overhead insulated stainless steel MEP ductwork and cable trays inside a plant room."
+    "Editorial illustration of an environmental site plan with monitoring points, flue stack, and baseline trend chart."
   ],
+  "illustrationCaption": "Editorial illustration. Not a project photograph or engineering drawing.",
   "dubaiVisualAlt": "MEP ceiling ductwork and cable trays inside a building overlooking the Dubai skyline.",
   "blueprintVisualAlt": "Technical wireframe blueprint of an industrial pumping and pressure-vessel facility.",
   "visualAlt": "Illustrative workflow: Dubai contact, technical team, document delivery.",

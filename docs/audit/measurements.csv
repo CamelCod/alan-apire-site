@@ -1,0 +1,53 @@
+kind,page_or_asset,locale,strategy_or_variant,metric,before_value,after_value,unit,notes
+image_bytes,about_hero,en_ru,desktop_1600w_webp,size,0,8606,bytes,Previously text-only dark hero (no hero image)
+image_bytes,about_hero,en_ru,desktop_1600w_avif,size,0,4122,bytes,Previously text-only dark hero (no hero image)
+image_bytes,about_hero,en_ru,mobile_640x800_webp,size,0,4792,bytes,Art-directed mobile crop
+image_bytes,about_hero,en_ru,mobile_640x800_avif,size,0,2745,bytes,Art-directed mobile crop
+image_bytes,about_hero,ar,desktop_1600w_webp,size,0,8624,bytes,RTL-composed vector hero
+image_bytes,about_hero,ar,desktop_1600w_avif,size,0,4124,bytes,RTL-composed vector hero
+image_bytes,about_hero,ar,mobile_640x800_webp,size,0,4940,bytes,RTL art-directed mobile crop
+image_bytes,about_hero,ar,mobile_640x800_avif,size,0,2692,bytes,RTL art-directed mobile crop
+image_bytes,contact_hero,en_ru,desktop_max_webp,size,41634,11326,bytes,Before: 1200w pump-hall crop; After: 1600w vector handoff
+image_bytes,contact_hero,en_ru,desktop_max_avif,size,30333,5943,bytes,Before: 1200w pump-hall crop; After: 1600w vector handoff
+image_bytes,contact_hero,en_ru,mobile_640_webp,size,19294,6286,bytes,Before: 640x360 crop; After: 640x800 vector handoff
+image_bytes,contact_hero,en_ru,mobile_640_avif,size,14462,3744,bytes,Before: 640x360 crop; After: 640x800 vector handoff
+image_bytes,contact_hero,ar,desktop_max_webp,size,41634,10648,bytes,RTL-composed vector handoff (1600w)
+image_bytes,contact_hero,ar,desktop_max_avif,size,30333,5393,bytes,RTL-composed vector handoff (1600w)
+image_bytes,contact_hero,ar,mobile_640_webp,size,19294,5928,bytes,RTL art-directed mobile crop (640x800)
+image_bytes,contact_hero,ar,mobile_640_avif,size,14462,3536,bytes,RTL art-directed mobile crop (640x800)
+image_bytes,projects_hero,en_ru,desktop_1600w_webp,size,0,7380,bytes,Previously text-only dark hero (no hero image)
+image_bytes,projects_hero,en_ru,desktop_1600w_avif,size,0,3391,bytes,Previously text-only dark hero (no hero image)
+image_bytes,projects_hero,ar,desktop_1600w_webp,size,0,7444,bytes,RTL-composed vector hero
+image_bytes,projects_hero,ar,desktop_1600w_avif,size,0,3565,bytes,RTL-composed vector hero
+image_bytes,projects_hero,all,mobile_640x800_webp,size,0,4222,bytes,Art-directed mobile crop
+image_bytes,projects_hero,all,mobile_640x800_avif,size,0,2680,bytes,Art-directed mobile crop
+image_bytes,home_partner_hero,all,1024w_webp,size,56364,56364,bytes,Unchanged (pipe-plant hero)
+image_bytes,home_partner_hero,all,1024w_avif,size,34603,34603,bytes,Unchanged (pipe-plant hero)
+image_bytes,services_hero,all,1376w_webp,size,119974,119974,bytes,Unchanged (CAD wireframe hero)
+image_bytes,services_hero,all,1376w_avif,size,70555,70555,bytes,Unchanged (CAD wireframe hero)
+image_bytes,services_card_5,all,800w_webp,size,57434,7580,bytes,Before: mep-ducting-800.webp; After: services-environmental-studies-800.webp
+image_bytes,services_card_5,all,800w_avif,size,29463,6192,bytes,Before: mep-ducting-800.avif; After: services-environmental-studies-800.avif
+lighthouse_lcp,home,en,mobile,lcp,not_verified,1739,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,home,en,desktop,lcp,not_verified,483,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,services,en,mobile,lcp,not_verified,1581,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,services,en,desktop,lcp,not_verified,510,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,projects,en,mobile,lcp,not_verified,1430,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,projects,en,desktop,lcp,not_verified,213,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,contact,en,mobile,lcp,not_verified,1358,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,contact,en,desktop,lcp,not_verified,370,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,home,ar,mobile,lcp,not_verified,2347,ms,Lighthouse 13.6.0 mobile simulated (Perf=98 TBT=0ms CLS=0.000)
+lighthouse_lcp,home,ar,desktop,lcp,not_verified,571,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,services,ar,mobile,lcp,not_verified,2334,ms,Lighthouse 13.6.0 mobile simulated (Perf=98 TBT=0ms CLS=0.000)
+lighthouse_lcp,services,ar,desktop,lcp,not_verified,694,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,projects,ar,mobile,lcp,not_verified,2183,ms,Lighthouse 13.6.0 mobile simulated (Perf=99 TBT=0ms CLS=0.000)
+lighthouse_lcp,projects,ar,desktop,lcp,not_verified,212,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,contact,ar,mobile,lcp,not_verified,1955,ms,Lighthouse 13.6.0 mobile simulated (Perf=99 TBT=0ms CLS=0.000)
+lighthouse_lcp,contact,ar,desktop,lcp,not_verified,451,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,home,ru,mobile,lcp,not_verified,1808,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,home,ru,desktop,lcp,not_verified,411,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,services,ru,mobile,lcp,not_verified,1731,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,services,ru,desktop,lcp,not_verified,508,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,projects,ru,mobile,lcp,not_verified,1808,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,projects,ru,desktop,lcp,not_verified,208,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,contact,ru,mobile,lcp,not_verified,1430,ms,Lighthouse 13.6.0 mobile simulated (Perf=100 TBT=0ms CLS=0.000)
+lighthouse_lcp,contact,ru,desktop,lcp,not_verified,369,ms,Lighthouse 13.6.0 desktop (Perf=100 TBT=0ms CLS=0.000)

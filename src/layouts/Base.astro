@@ -51,8 +51,10 @@ const xDefault = new URL((altPaths?.en ?? localizedPath('en', page)) + '/', SITE
     {locale === 'ar' ? (
       <>
         <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-500-arabic.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-300-700-latin.woff2" as="font" type="font/woff2" crossorigin />
       </>
     ) : locale === 'ru' ? (
       <>
