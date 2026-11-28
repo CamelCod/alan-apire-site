@@ -43,7 +43,7 @@ added to filenames, alt text or image captions.
 
 `public/images/engineering/{district-heating-pipes,boiler-plant-room,plate-heat-exchangers,buried-storage-tanks}-{480,800}.{avif,webp}` illustrate engineering systems and capabilities in the Services section (not the Russian case studies above).
 
-`public/images/engineering/services-environmental-studies-{480,800}.{avif,webp}` (`480×270`, `800×450`) — **original illustration** (site plan with monitoring points, flue stack, and baseline trend chart), authored 2026-11-28 via `node scripts/generate-hero-vectors.mjs` and exported with `python3 scripts/prepare-partner-visuals.py`. Replaces `mep-ducting` on the fifth Services card.
+`public/images/engineering/services-environmental-studies-{480,800}.{avif,webp}` (`480×270`, `800×450`) — owner-supplied environmental monitoring station illustration (`scripts/visual-sources/supplied/services-environmental-studies.jpg`), exported 2026-11-29 with `python3 scripts/prepare-partner-visuals.py`. Replaces the earlier vector placeholder and `mep-ducting` on the fifth Services card.
 
 `dubai-mep-skyline-{480,768,1200}.{avif,webp}`, `mep-ducting-{480,800}.{avif,webp}`, and `blueprint-pump-hall-{480,800}.{avif,webp}` remain retained in the repository unreferenced by public pages. Reproduce responsive exports with `python3 scripts/prepare-partner-visuals.py`.
 

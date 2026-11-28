@@ -52,7 +52,7 @@ export_responsive(
 )
 
 export_responsive(
-    VECTOR_PREVIEWS / "services-environmental-studies.png",
+    SOURCES / "supplied/services-environmental-studies.jpg",
     ENG,
     "services-environmental-studies",
     CARD_SIZES,
