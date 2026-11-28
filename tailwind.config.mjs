@@ -40,8 +40,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-        arabic: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', '"IBM Plex Sans Arabic"', '"Noto Sans"', '"Noto Sans Arabic"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"IBM Plex Sans"', '"IBM Plex Sans Arabic"', '"Noto Sans"', '"Noto Sans Arabic"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', '"IBM Plex Sans"', '"Noto Sans"', 'ui-monospace', 'monospace'],
+        arabic: ['"IBM Plex Sans Arabic"', '"IBM Plex Sans"', '"Noto Sans Arabic"', '"Noto Sans"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         // Restrained editorial scale: H1 fluid 36-56px, H2 28-36px, body 17-18px, captions 13-14px

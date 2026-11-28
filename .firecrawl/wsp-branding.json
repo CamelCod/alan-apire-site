@@ -1,0 +1,176 @@
+{
+  "warning": "This scrape job was throttled at your current concurrency limit. If you'd like to scrape faster, you can upgrade your plan.",
+  "metadata": {
+    "generator": "Sitecore",
+    "viewport": "width=device-width, initial-scale=1.0",
+    "twitter:image": "https://www.wsp.com/-/media/home/global/image/2025/og-homepage-2025.jpg",
+    "url": "https://www.wsp.com/en-me",
+    "og:image:secure_url": "https://www.wsp.com/-/media/home/global/image/2025/og-homepage-2025.jpg",
+    "theme-color": "#ffffff",
+    "google-site-verification": "S1QXoVjxtxWuAufaxMBlT4SSUmsmxgYqFHXw_pEHN8A",
+    "og:url": "https://www.wsp.com/en-me/",
+    "language": "en",
+    "twitter:url": "https://www.wsp.com/en-me/",
+    "ogDescription": "WSP is a world-leading engineering and professional services consulting firm. Explore our expertise in designing sustainable solutions across various sectors. ",
+    "ogTitle": "WSP | Global engineering and professional services firm",
+    "og:type": "Article",
+    "last-modified": "11/9/2026 7:27:42 PM",
+    "ogSiteName": "WSP",
+    "facebook-domain-verification": "0yydjp6srrswfytn1ni9g5dmi6u9vt",
+    "og:image:alt": "WSP | Global engineering and professional services firm",
+    "description": "WSP is a world-leading engineering and professional services consulting firm. Explore our expertise in designing sustainable solutions across various sectors. ",
+    "title": "WSP | Global engineering and professional services firm | WSP",
+    "twitter:title": "WSP | Global engineering and professional services firm",
+    "ogUrl": "https://www.wsp.com/en-me/",
+    "og:title": "WSP | Global engineering and professional services firm",
+    "name": "WSP",
+    "twitter:site": "@wsp",
+    "alternateName": "WSP",
+    "og:description": "WSP is a world-leading engineering and professional services consulting firm. Explore our expertise in designing sustainable solutions across various sectors. ",
+    "og:site_name": "WSP",
+    "twitter:card": "summary_large_image",
+    "creation_date": "9/4/2026 4:44:15 PM",
+    "revised": "11/9/2026 7:27:42 PM",
+    "ogImage": "https://www.wsp.com/-/media/home/global/image/2025/og-homepage-2025.jpg",
+    "twitter:description": "WSP is a world-leading engineering and professional services consulting firm. Explore our expertise in designing sustainable solutions across various sectors. ",
+    "og:image": "https://www.wsp.com/-/media/home/global/image/2025/og-homepage-2025.jpg",
+    "favicon": "https://www.wsp.com/favicon-32x32.png?v=rM30rJxA9X",
+    "scrapeId": "01a21d2f-feff-769c-852c-90baa92b02c4",
+    "sourceURL": "https://www.wsp.com/en-ae",
+    "statusCode": 200,
+    "contentType": "text/html; charset=utf-8",
+    "timezone": "America/New_York",
+    "proxyUsed": "basic",
+    "indexId": "45cc7164-c876-4a53-bd94-9d09dd141e7f",
+    "creditsUsed": 1,
+    "concurrencyLimited": true,
+    "concurrencyQueueDurationMs": 3347
+  },
+  "images": [
+    "https://www.wsp.com/images/icn-play.png",
+    "https://www.wsp.com/-/media/events/global/2025-webinars/thn-climate-change-2025.jpg",
+    "https://www.wsp.com/-/media/career/global/image/2024/thn-web-careers-why-join-wsp.jpg",
+    "https://www.wsp.com/-/media/datasources/feature-areas/global/rebranded/thn-transport-infrastructure-above-view-of-taxi-driving-through-a-crossing-in-japan.jpg",
+    "https://www.wsp.com/-/media/project/global/image/2025/smartwhales/bnr-1920x750.png",
+    "https://www.wsp.com/-/media/project/global/image/2025/sydney-metro/bnr-sydney-metro.png",
+    "https://www.wsp.com/images/icn-pause.png",
+    "https://www.wsp.com/-/media/datasources/feature-areas/global/rebranded/thn-website-what-we-do-advisory-colleagues-discussing-lobby-office.jpg",
+    "https://www.wsp.com/-/media/datasources/feature-areas/global/rebranded/thn-website-what-we-do-property-buildings-modern-red-facade-windows-architectural-design.jpg",
+    "https://www.wsp.com/-/media/images/thu-transparent.png",
+    "https://www.wsp.com/-/media/hubs/global/advisory/2025-updates/thn-advisory.jpg",
+    "https://www.wsp.com/en-me",
+    "https://www.wsp.com/images/transparent-898-544.png",
+    "https://www.wsp.com/-/media/project/global/image/2025/franklin-98-living-shorelines/bnr-franklin-98-living-shorelines.png",
+    "https://www.wsp.com/-/media/project/global/image/2025/he-ara-kotahi/bnr-he-ara-kotahi.png",
+    "https://www.wsp.com/-/media/project/global/image/2025/lindemann-performing-arts-center/bnr-lindemann-performing-arts-center.png",
+    "https://www.wsp.com/-/media/project/global/image/2025/kit-of-parts/bnr-kit-of-parts.png",
+    "https://www.wsp.com/-/media/campaign/global/supercharge-tomorrow/thn-ea-supercharge-tomorrow.png",
+    "https://www.wsp.com/-/media/campaign/global/images/2025/our-impact/thn-web-our-impact.jpg",
+    "https://www.wsp.com/-/media/insights/global/image/2026/visioneer-voices-landing-page/thn-web-vv-landing.jpg",
+    "https://www.wsp.com/-/media/datasources/feature-areas/global/rebranded/thn-website-what-we-do-project-delivery-production-storage-oil-gas-offshore.jpg",
+    "https://www.wsp.com/-/media/datasources/rebrand-homepage/career/img-homepage-careers.png?h=588&iar=0&w=1177&hash=5F59D3412825088E31CF3A8B4C5305A2",
+    "https://www.wsp.com/-/media/project/global/image/2025/one-zaabeel/bnr-1920x750.png",
+    "https://www.wsp.com/-/media/datasources/feature-areas/global/rebranded/thn-website-what-we-do-earth-environment-fresh-new-leaves-japanese-acer-tree.jpg",
+    "https://www.wsp.com/-/media/project/global/image/2025/giant-magellan-telescope/bnr-giant-magellan-telescope.png",
+    "https://www.wsp.com/-/media/insights/global/image/2026/solving-minings-complex-challenges/thn-marisol-valerio-interview.jpg",
+    "https://www.wsp.com/-/media/insights/global/image/bnr-data-center-site-selection-for-long-term-resilience.jpg",
+    "https://www.wsp.com/-/media/insights/global/image/2026/turning-data-into-action-vv/bnr-web-article-desktop-vv-massimo.jpg"
+  ],
+  "branding": {
+    "colorScheme": "dark",
+    "fonts": [
+      {
+        "family": "PPNeueMontreal",
+        "role": "body"
+      }
+    ],
+    "colors": {
+      "primary": "#FF372F",
+      "secondary": "#3D5F7A",
+      "accent": "#FF372F",
+      "background": "#141212",
+      "textPrimary": "#FFFFFF",
+      "link": "#FF372F"
+    },
+    "typography": {
+      "fontFamilies": {
+        "primary": "PPNeueMontreal",
+        "heading": "PPNeueMontreal"
+      },
+      "fontStacks": {
+        "heading": [
+          "PPNeueMontreal",
+          "sans-serif"
+        ],
+        "body": [
+          "PPNeueMontreal",
+          "sans-serif"
+        ],
+        "paragraph": [
+          "PPNeueMontreal",
+          "sans-serif"
+        ]
+      },
+      "fontSizes": {
+        "h1": "120px",
+        "h2": "48.83px",
+        "body": "16px"
+      }
+    },
+    "spacing": {
+      "baseUnit": 4,
+      "borderRadius": "4px"
+    },
+    "components": {
+      "buttonPrimary": {
+        "background": "transparent",
+        "textColor": "#FFFFFF",
+        "borderColor": "#E02F28",
+        "borderRadius": "0px",
+        "borderRadiusCorners": {
+          "topLeft": "0px",
+          "topRight": "0px",
+          "bottomRight": "0px",
+          "bottomLeft": "0px"
+        },
+        "shadow": "none"
+      },
+      "buttonSecondary": {
+        "background": "#FFFFFF",
+        "textColor": "#141212",
+        "borderColor": "#E02F28",
+        "borderRadius": "0px",
+        "borderRadiusCorners": {
+          "topLeft": "0px",
+          "topRight": "0px",
+          "bottomRight": "0px",
+          "bottomLeft": "0px"
+        },
+        "shadow": "none"
+      }
+    },
+    "images": {
+      "logo": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22a-wsp-logo%22%20viewBox%3D%220%200%2057.372%2027.285%22%20data-fc-idx%3D%220%22%3E%3Ctitle%20id%3D%22title%22%20lang%3D%22en%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%3EWSP%3C%2Ftitle%3E%3Cdefs%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M85.453%2C25.95a11.223%2C11.223%2C0%2C0%2C0-2.613-7.373h4.3a12.35%2C12.35%2C0%2C0%2C1%2C2.283%2C7.373v.011a12.358%2C12.358%2C0%2C0%2C1-2.291%2C7.385h-4.3a11.218%2C11.218%2C0%2C0%2C0%2C2.621-7.385Z%22%20transform%3D%22translate(-32.048%20-18.577)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M3.968%2C0H0L5.445%2C14.766H7.554l.929-2.52Z%22%20transform%3D%22translate(0%200)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M17.419%2C0H13.451L18.9%2C14.766H21l.929-2.52Z%22%20transform%3D%22translate(-2.807%200)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M55.761%2C27.285V0h-3.8V27.285Z%22%20transform%3D%22translate(-10.843%200)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M47.912%2C20.767a6.507%2C6.507%2C0%2C0%2C1%2C.512-2.19H51.9a3.188%2C3.188%2C0%2C0%2C0-.252%2C2.429%2C3.638%2C3.638%2C0%2C0%2C0%2C1.622%2C1.924%2C23.1%2C23.1%2C0%2C0%2C0%2C2.871%2C1.331%2C11.618%2C11.618%2C0%2C0%2C1%2C2.8%2C1.673A5.551%2C5.551%2C0%2C0%2C1%2C61%2C29.842c.015.192.021.385.021.579a6.516%2C6.516%2C0%2C0%2C1-.61%2C2.92H56.846a3.977%2C3.977%2C0%2C0%2C0%2C.577-2.16c-.125-1.86-2.4-2.878-4.3-3.723-.29-.134-.575-.255-.847-.383a10.864%2C10.864%2C0%2C0%2C1-2.37-1.433%2C5.031%2C5.031%2C0%2C0%2C1-1.641-2.124%2C6.146%2C6.146%2C0%2C0%2C1-.372-2.485C47.9%2C20.944%2C47.9%2C20.855%2C47.912%2C20.767Z%22%20transform%3D%22translate(-24.756%20-18.577)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3C%2Fsvg%3E",
+      "favicon": "https://www.wsp.com/apple-touch-icon.png?v=rM30rJxA9X",
+      "ogImage": "https://www.wsp.com/-/media/home/global/image/2025/og-homepage-2025.jpg",
+      "logoHref": "/en-me/",
+      "logoAlt": "WSP"
+    },
+    "personality": {
+      "tone": "professional",
+      "energy": "medium",
+      "targetAudience": "enterprises"
+    },
+    "designSystem": {
+      "framework": "bootstrap",
+      "componentLibrary": ""
+    },
+    "confidence": {
+      "buttons": 0.34,
+      "colors": 0.69,
+      "overall": 0.515
+    },
+    "brandName": "WSP",
+    "logo": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22a-wsp-logo%22%20viewBox%3D%220%200%2057.372%2027.285%22%20data-fc-idx%3D%220%22%3E%3Ctitle%20id%3D%22title%22%20lang%3D%22en%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%3EWSP%3C%2Ftitle%3E%3Cdefs%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M85.453%2C25.95a11.223%2C11.223%2C0%2C0%2C0-2.613-7.373h4.3a12.35%2C12.35%2C0%2C0%2C1%2C2.283%2C7.373v.011a12.358%2C12.358%2C0%2C0%2C1-2.291%2C7.385h-4.3a11.218%2C11.218%2C0%2C0%2C0%2C2.621-7.385Z%22%20transform%3D%22translate(-32.048%20-18.577)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M3.968%2C0H0L5.445%2C14.766H7.554l.929-2.52Z%22%20transform%3D%22translate(0%200)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M17.419%2C0H13.451L18.9%2C14.766H21l.929-2.52Z%22%20transform%3D%22translate(-2.807%200)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M55.761%2C27.285V0h-3.8V27.285Z%22%20transform%3D%22translate(-10.843%200)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3Cpath%20d%3D%22M47.912%2C20.767a6.507%2C6.507%2C0%2C0%2C1%2C.512-2.19H51.9a3.188%2C3.188%2C0%2C0%2C0-.252%2C2.429%2C3.638%2C3.638%2C0%2C0%2C0%2C1.622%2C1.924%2C23.1%2C23.1%2C0%2C0%2C0%2C2.871%2C1.331%2C11.618%2C11.618%2C0%2C0%2C1%2C2.8%2C1.673A5.551%2C5.551%2C0%2C0%2C1%2C61%2C29.842c.015.192.021.385.021.579a6.516%2C6.516%2C0%2C0%2C1-.61%2C2.92H56.846a3.977%2C3.977%2C0%2C0%2C0%2C.577-2.16c-.125-1.86-2.4-2.878-4.3-3.723-.29-.134-.575-.255-.847-.383a10.864%2C10.864%2C0%2C0%2C1-2.37-1.433%2C5.031%2C5.031%2C0%2C0%2C1-1.641-2.124%2C6.146%2C6.146%2C0%2C0%2C1-.372-2.485C47.9%2C20.944%2C47.9%2C20.855%2C47.912%2C20.767Z%22%20transform%3D%22translate(-24.756%20-18.577)%22%20style%3D%22fill%3A%20rgb(255%2C%2055%2C%2047)%20!important%3B%22%2F%3E%3C%2Fsvg%3E"
+  }
+}

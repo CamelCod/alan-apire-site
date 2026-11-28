@@ -2,7 +2,7 @@
 title: Water supply pipeline renewal design
 summary: Design for renewing trunk and local water supply networks serving a power station and nearby settlement.
 scope: Technical re-equipment of water supply pipelines, specifying 400 mm HDPE pipe.
-role: Engineering team — design
+role: "Engineering team: design"
 year: 2024–2025
 location: Russia
 locale: en

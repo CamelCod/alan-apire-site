@@ -11,7 +11,7 @@ const fieldLabels = {email:c.email,project_type:c.project,project_location:c.loc
 <form
   action={endpoint ?? undefined} method="post" data-partner-form
   data-endpoint={endpoint ?? ''} data-email={BRAND.email}
-  data-labels={JSON.stringify(fieldLabels)} data-subject={`Alanpire — ${c.title}`}
+  data-labels={JSON.stringify(fieldLabels)} data-subject={`Alanpire: ${c.title}`}
   data-sending={c.sending} data-success={c.success} data-failure={c.failure}
   class="grid gap-6"
 >

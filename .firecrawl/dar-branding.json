@@ -1,0 +1,122 @@
+{
+  "warning": "This scrape job was throttled at your current concurrency limit. If you'd like to scrape faster, you can upgrade your plan.",
+  "metadata": {
+    "msapplication-TileImage": "/content/images/favicon/mstile-144x144.png",
+    "viewport": "width=device-width",
+    "language": "en-US",
+    "title": "Dar Al-Handasah",
+    "theme-color": "#ffffff",
+    "og:type": "website",
+    "description": "Dar is a leading international multidisciplinary consulting organisation in engineering, architecture, planning, environment, project management, and economics",
+    "msapplication-TileColor": "#da532c",
+    "keywords": "design consultancy, engineering, architecture, planning, environment, project management, economics",
+    "favicon": "https://www.dar.com/content/images/favicon/favicon-32x32.png",
+    "scrapeId": "01a21d2f-fefb-771e-a416-a58028e6260c",
+    "sourceURL": "https://www.dar.com/",
+    "url": "https://www.dar.com/",
+    "statusCode": 200,
+    "contentType": "text/html; charset=utf-8",
+    "timezone": "America/New_York",
+    "proxyUsed": "basic",
+    "indexId": "f3ae9ab8-5a8f-43b4-9a53-948a0e347067",
+    "creditsUsed": 1,
+    "concurrencyLimited": true,
+    "concurrencyQueueDurationMs": 4847
+  },
+  "images": [
+    "https://dar.com/CMS/Content/ResizedImages/623x310xo/261126105737076-Dar%20and%20WOOD%20at%20the%20Furst%20ECA%20_web_thumb.jpg",
+    "https://dar.com/CMS/Content/ResizedImages/623x410xo/251024123842936-Asiago_web_thumb.jpg",
+    "https://dar.com/CMS/Content/ResizedImages/623x410xo/251015070005357-Confidential_WebProject_thumb.jpg",
+    "https://dar.com/CMS/Content/ResizedImages/623x310xo/261126084656615-DCDconnectMena2026_web_thumb.jpg",
+    "https://dar.com/CMS/Content/ResizedImages/623x410xo/261104094637185-KampalaStorageTerminalProject-thumb.jpg",
+    "https://dar.com/CMS/Content/ResizedImages/623x410xo/261021094819255-LuandaConventionPalace_webproject_thumb.png",
+    "https://dar.com/CMS/Content/ResizedImages/623x310xo/261125113450857-Warsaw26_web_thumb.jpg",
+    "https://dar.com/CMS/Content/ResizedImages/623x410xo/251210100816751-Engagement%20session%20for%20(JKIA)%20and%20Wilson%20Airport_web_thumb.jpg",
+    "https://dar.com/CMS/Content/ResizedImages/623x410xo/251105070707181-project-thumb.jpg"
+  ],
+  "branding": {
+    "colorScheme": "light",
+    "fonts": [
+      {
+        "family": "Aktiv Grotesk",
+        "role": "body"
+      }
+    ],
+    "colors": {
+      "primary": "#00D8BC",
+      "secondary": "#00BEAB",
+      "accent": "#00D8BC",
+      "background": "#FFFFFF",
+      "textPrimary": "#1D1D1B",
+      "link": "#00D8BC"
+    },
+    "typography": {
+      "fontFamilies": {
+        "primary": "Aktiv Grotesk",
+        "heading": "Aktiv Grotesk"
+      },
+      "fontStacks": {
+        "heading": [
+          "aktiv_grotesklight",
+          "Calibri",
+          "sans-serif"
+        ],
+        "body": [
+          "aktiv_grotesklight",
+          "Calibri",
+          "sans-serif"
+        ],
+        "paragraph": [
+          "aktiv_grotesklight",
+          "Calibri",
+          "sans-serif"
+        ]
+      },
+      "fontSizes": {
+        "h1": "20px",
+        "h2": "40px",
+        "body": "15px"
+      }
+    },
+    "spacing": {
+      "baseUnit": 10,
+      "borderRadius": "0px"
+    },
+    "components": {
+      "buttonPrimary": {
+        "background": "#00D8BC",
+        "textColor": "#1D1D1B",
+        "borderRadius": "7px",
+        "borderRadiusCorners": {
+          "topLeft": "7px",
+          "topRight": "7px",
+          "bottomRight": "7px",
+          "bottomLeft": "7px"
+        },
+        "shadow": "none"
+      }
+    },
+    "images": {
+      "logo": "https://www.dar.com/Content/images/logo-dar-white@2x.png",
+      "favicon": "https://www.dar.com/content/images/favicon/apple-touch-icon-57x57.png",
+      "ogImage": null,
+      "logoHref": "/"
+    },
+    "personality": {
+      "tone": "professional",
+      "energy": "medium",
+      "targetAudience": "enterprises"
+    },
+    "designSystem": {
+      "framework": "custom",
+      "componentLibrary": ""
+    },
+    "confidence": {
+      "buttons": 1,
+      "colors": 0.85,
+      "overall": 0.925
+    },
+    "brandName": "Dar Al-Handasah",
+    "logo": "https://www.dar.com/Content/images/logo-dar-white@2x.png"
+  }
+}

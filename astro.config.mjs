@@ -6,6 +6,7 @@ const SITE = process.env.ASTRO_SITE || 'https://alanpire.ae';
 
 export default defineConfig({
   site: SITE,
+  server: { host: true },
   trailingSlash: 'always',
   vite: { plugins: [tailwindcss()] },
   build: {

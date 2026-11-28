@@ -2,7 +2,7 @@
 title: District heating pumping-station design
 summary: Design of a pressure-reducing pumping station for a Russian utilities customer.
 scope: Pressure reduction for heat-transfer fluid moving from the heat source to consumers.
-role: Engineering team — design
+role: "Engineering team: design"
 year: 2025–2026
 location: Russia
 locale: en

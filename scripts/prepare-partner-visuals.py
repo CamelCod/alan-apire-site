@@ -1,42 +1,53 @@
-"""Photo Editor workflow: original diagrams only; Pillow + ImageMagick, no facility photos."""
+"""Prepare metadata-stripped, responsive AVIF & WebP brand and engineering visuals."""
 from pathlib import Path
-from PIL import Image, ImageOps, ImageDraw, ImageFont
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
+SOURCES = ROOT / "scripts/visual-sources"
+ASSETS = SOURCES / "assets"
 BRAND = ROOT / "public/brand"
+ENG = ROOT / "public/images/engineering"
 BRAND.mkdir(parents=True, exist_ok=True)
+ENG.mkdir(parents=True, exist_ok=True)
 
-def export(image, folder, stem, sizes):
-    image = ImageOps.exif_transpose(image).convert("RGB")
-    clean = Image.new("RGB", image.size)
-    clean.paste(image)  # New image, no inherited metadata.
-    for width in sizes:
-        height = round(clean.height * width / clean.width)
-        clean.resize((width, height), Image.Resampling.LANCZOS).save(
-            folder / f"{stem}-{width}.webp", quality=84, method=6
+HERO_SIZES = [(480, 270), (768, 432), (1024, 576)]
+CARD_SIZES = [(480, 270), (800, 450)]
+FEATURE_SIZES = [(480, 300), (768, 480), (1200, 750)]
+
+
+def export_responsive(source_path: Path, folder: Path, stem: str, sizes) -> Image.Image:
+    raw = ImageOps.exif_transpose(Image.open(source_path)).convert("RGB")
+    clean = Image.new("RGB", raw.size)
+    clean.paste(raw)  # Strip EXIF/XMP/IPTC metadata.
+
+    for width, height in sizes:
+        fitted = ImageOps.fit(
+            clean,
+            (width, height),
+            method=Image.Resampling.LANCZOS,
+            centering=(0.5, 0.5),
         )
+        fitted.save(folder / f"{stem}-{width}.webp", quality=86, method=6)
+        fitted.save(folder / f"{stem}-{width}.avif", quality=62, speed=4)
 
-# Abstract three-step workflow; deliberately not a real project drawing or signed deliverable.
-hero = Image.new("RGB", (1280, 800), "#0b1930")
-draw = ImageDraw.Draw(hero)
-small = ImageFont.load_default(size=25)
-for x in range(0, 1280, 40):
-    draw.line((x, 0, x, 800), fill="#142740")
-for y in range(0, 800, 40):
-    draw.line((0, y, 1280, y), fill="#142740")
-positions = [(70,210), (475,210), (880,210)]
-labels = ["Dubai contact","Technical team","Document delivery"]
-for (x,y), label in zip(positions,labels):
-    draw.rounded_rectangle((x,y,x+330,y+330),radius=16,fill="#142d46",outline="#7096aa",width=3)
-    draw.text((x+24,y+265),label,font=small,fill="#f2f4f6")
-    draw.rounded_rectangle((x+75,y+40,x+255,y+220),radius=5,fill="#f2f4f6")
-    for n in range(4):
-        draw.line((x+100,y+75+n*31,x+230-n*8,y+75+n*31),fill="#597387",width=7)
-for x,y in [(415,375),(820,375)]:
-    draw.line((x-16,y,x+40,y),fill="#efbf6c",width=6)
-    draw.polygon([(x+48,y),(x+30,y-11),(x+30,y+11)],fill="#efbf6c")
-draw.text((90,710),"Illustrative",font=small,fill="#c2d2df")
-export(hero,BRAND,"partner-workflow",[480,768,1280])
-hero.save(BRAND/"partner-network.webp",quality=84,method=6)
+    return clean
 
-print("Prepared four metadata-stripped workflow WebPs. Project images are the supplied files, not generated artwork.")
+
+hero_bg = export_responsive(
+    SOURCES / "partner-hero-bg-master.png", BRAND, "partner-hero-bg", HERO_SIZES
+)
+hero_bg.save(BRAND / "partner-network.webp", quality=86, method=6)
+
+for stem in [
+    "district-heating-pipes",
+    "boiler-plant-room",
+    "plate-heat-exchangers",
+    "buried-storage-tanks",
+    "mep-ducting",
+]:
+    export_responsive(ASSETS / f"{stem}.png", ENG, stem, CARD_SIZES)
+
+export_responsive(ASSETS / "dubai-mep-skyline.png", ENG, "dubai-mep-skyline", FEATURE_SIZES)
+export_responsive(ASSETS / "blueprint-pump-hall.png", ENG, "blueprint-pump-hall", [(480, 690), (800, 1150)])
+
+print("Prepared metadata-stripped AVIF/WebP sets for hero, brand, and engineering assets.")

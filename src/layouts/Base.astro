@@ -28,7 +28,8 @@ const pageTitle = title ?? t.title;
 const pageDescription = description ?? t.description;
 
 const canonical = new URL((canonicalPath ?? localizedPath(locale, page)) + '/', SITE_URL).toString();
-const ogImage = image ?? '/brand/partner-network.webp';
+const ogImage = image ?? `/brand/og-${locale}.png`;
+const isGeneratedOg = !image;
 
 // hreflang alternates for all locales, plus x-default.
 const alternates = LOCALES.map((l) => ({
@@ -43,18 +44,24 @@ const xDefault = new URL((altPaths?.en ?? localizedPath('en', page)) + '/', SITE
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
     <meta name="robots" content="max-image-preview:large" />
 
-    {/* Self-hosted font preloads: primary weights 400 and 600 per active script */}
+    {/* Self-hosted font preloads: essential display & body faces per active script */}
     {locale === 'ar' ? (
       <>
-        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400-1.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600-9.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin />
+      </>
+    ) : locale === 'ru' ? (
+      <>
+        <link rel="preload" href="/fonts/ibm-plex-sans-300-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-300-700-latin.woff2" as="font" type="font/woff2" crossorigin />
       </>
     ) : (
       <>
-        <link rel="preload" href="/fonts/inter-400-18.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="/fonts/inter-600-32.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/ibm-plex-sans-300-700-latin.woff2" as="font" type="font/woff2" crossorigin />
       </>
     )}
 
@@ -70,6 +77,12 @@ const xDefault = new URL((altPaths?.en ?? localizedPath('en', page)) + '/', SITE
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, SITE_URL).toString()} />
+    {isGeneratedOg && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
@@ -77,9 +90,6 @@ const xDefault = new URL((altPaths?.en ?? localizedPath('en', page)) + '/', SITE
     <meta name="theme-color" content="#0b1930" />
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
-    {page === 'home' && (
-      <link rel="preload" as="image" href="/brand/partner-workflow-1280.webp" imagesrcset="/brand/partner-workflow-480.webp 480w, /brand/partner-workflow-768.webp 768w, /brand/partner-workflow-1280.webp 1280w" imagesizes="(min-width:1024px) 50vw, 100vw" type="image/webp" fetchpriority="high" />
-    )}
     <slot name="head" />
 
     {/* A licence authority is not a parent company; no unverified coordinates or credentials. */}

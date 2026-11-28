@@ -3,12 +3,39 @@
 @import 'tailwindcss';
 @config '../../tailwind.config.mjs';
 
+@theme {
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Noto Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-display: 'IBM Plex Sans', 'IBM Plex Sans Arabic', 'Noto Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans', 'Noto Sans', ui-monospace, monospace;
+  --font-arabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Noto Sans Arabic', 'Noto Sans', system-ui, sans-serif;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.45;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.35;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.25;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.2;
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.15;
+}
+
 @layer base {
   :root {
     --header-h: 4.5rem;
     --bg-warm: #faf9f6;
     --text-navy: #0b1930;
     --border-hairline: #e2e5eb;
+    --accent-brass: #b08d57;
+    --surface-blueprint: #081325;
   }
 
   html {
@@ -20,61 +47,83 @@
   body {
     background-color: var(--bg-warm);
     color: var(--text-navy);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    font-size: 1.0625rem; /* 17px body */
+    font-family: var(--font-sans);
+    font-size: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem); /* 18-20px fluid body */
     line-height: 1.6;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Arabic typography overrides: IBM Plex Sans Arabic, +0.12 line-height, zero letter-spacing */
-  [dir='rtl'] body,
-  [dir='rtl'] {
-    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* Arabic typography via lang attribute: IBM Plex Sans Arabic first, zero letter-spacing */
+  :lang(ar),
+  [dir='rtl'],
+  [dir='rtl'] body {
+    font-family: var(--font-arabic);
     line-height: 1.72;
     letter-spacing: 0 !important;
   }
 
+  :lang(ar) *,
   [dir='rtl'] * {
     letter-spacing: 0 !important;
   }
 
-  /* Headings: plain labels, statements of fact, max weight 600, no serifs */
+  /* Headings: unified IBM Plex Sans family (600 Latin/Cyrillic; 700 Arabic for optical weight balance) */
   h1 {
-    font-size: clamp(2.25rem, 4vw, 3.5rem); /* fluid 36-56 px */
-    line-height: 1.15;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.65rem + 2.8vw, 3.875rem); /* fluid 40-62 px */
+    line-height: 1.12;
     font-weight: 600;
     color: var(--text-navy);
   }
 
   h2 {
-    font-size: clamp(1.75rem, 2.5vw, 2.25rem); /* fluid 28-36 px */
-    line-height: 1.25;
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem); /* fluid 30-40 px */
+    line-height: 1.22;
     font-weight: 600;
     color: var(--text-navy);
   }
 
+  :lang(ar) h1,
+  :lang(ar) h2,
+  [dir='rtl'] h1,
+  [dir='rtl'] h2 {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    line-height: 1.28;
+  }
+
   h3 {
-    font-size: 1.25rem; /* 20 px */
+    font-size: clamp(1.3125rem, 1.2rem + 0.35vw, 1.5rem); /* fluid 21-24 px */
     line-height: 1.35;
     font-weight: 600;
     color: var(--text-navy);
   }
 
   h4, h5, h6 {
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
     font-weight: 600;
     color: var(--text-navy);
   }
 
+  /* Mixed Latin text inside Arabic contexts drops slightly in optical weight so strokes match */
+  :lang(ar) [lang='en'],
+  :lang(ar) [dir='ltr'] {
+    font-family: var(--font-sans);
+    font-weight: 375;
+  }
+
   /* Uppercase labels only in Latin and Cyrillic, modest tracking */
-  :not([dir='rtl']) .eyebrow,
-  :not([dir='rtl']) .category-tag {
+  :not(:lang(ar)):not([dir='rtl']) .eyebrow,
+  :not(:lang(ar)):not([dir='rtl']) .category-tag {
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
+  :lang(ar) .eyebrow,
+  :lang(ar) .category-tag,
   [dir='rtl'] .eyebrow,
   [dir='rtl'] .category-tag {
     letter-spacing: 0 !important;
@@ -105,7 +154,7 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 text-sm font-medium transition-colors min-h-[44px];
+  @apply inline-flex items-center justify-center gap-2 rounded px-5 py-3 text-base font-medium transition-colors min-h-[44px];
 }
 
 @layer components {
@@ -136,11 +185,27 @@
 
   /* Editorial Card: 1px hairline steel divider, white background, no drop shadow */
   .card {
-    @apply rounded-none border border-[#e2e5eb] bg-white p-6 sm:p-8;
+    @apply rounded-none border border-[#e2e5eb] bg-white p-6 transition-colors hover:border-[#b08d57] sm:p-8;
     box-shadow: none !important;
   }
 
   .prose-tight p {
-    @apply text-[1.0625rem] leading-relaxed text-[#334155];
+    @apply text-base leading-relaxed text-[#334155];
+  }
+
+  .hero-stagger > * {
+    animation: hero-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-stagger > :nth-child(2) { animation-delay: 40ms; }
+  .hero-stagger > :nth-child(3) { animation-delay: 80ms; }
+  .hero-stagger > :nth-child(4) { animation-delay: 120ms; }
+}
+
+@keyframes hero-enter {
+  from {
+    translate: 0 6px;
+  }
+  to {
+    translate: 0 0;
   }
 }

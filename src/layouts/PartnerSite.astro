@@ -15,13 +15,43 @@ const proof=Array.isArray(portfolio?.proof?.[locale]) ? portfolio.proof[locale].
 const team=approvedTeam();
 const hasForm=['home','contact','partner'].includes(page);
 const visual=['home','partner'].includes(page);
+const capabilityStems = ['district-heating-pipes', 'boiler-plant-room', 'plate-heat-exchangers', 'buried-storage-tanks', 'mep-ducting'] as const;
 const discussionUrl=hasForm ? '#partner-form' : `/${locale}/contact/`;
 ---
 <Base locale={locale} page={page}>
-  <section class="border-b border-[#e2e5eb] bg-[#0b1930] text-white">
-    <div class:list={["container-page grid items-center gap-10 py-16 sm:py-24",visual && "lg:grid-cols-[1.4fr_1fr]"]}>
-      <div>
-        <p class="text-sm font-medium text-slate-300">{c.eyebrow}</p>
+  <section class="relative isolate overflow-x-clip border-b border-[#e2e5eb] bg-[#0b1930] text-white">
+    {visual && (
+      <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden forced-colors:hidden" aria-hidden="true">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="/brand/partner-hero-bg-480.avif 480w, /brand/partner-hero-bg-768.avif 768w, /brand/partner-hero-bg-1024.avif 1024w"
+            sizes="100vw"
+          />
+          <source
+            type="image/webp"
+            srcset="/brand/partner-hero-bg-480.webp 480w, /brand/partner-hero-bg-768.webp 768w, /brand/partner-hero-bg-1024.webp 1024w"
+            sizes="100vw"
+          />
+          <img
+            src="/brand/partner-hero-bg-1024.webp"
+            srcset="/brand/partner-hero-bg-480.webp 480w, /brand/partner-hero-bg-768.webp 768w, /brand/partner-hero-bg-1024.webp 1024w"
+            sizes="100vw"
+            alt=""
+            width="1024"
+            height="576"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+            class="block h-full w-full object-cover object-center opacity-45 rtl:-scale-x-100"
+          />
+        </picture>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b1930]/85 via-[#0b1930]/65 to-[#0b1930]/35 rtl:bg-gradient-to-l" />
+      </div>
+    )}
+    <div class="container-page relative z-10 py-16 sm:py-24">
+      <div class:list={["hero-stagger", visual && "max-w-2xl"]}>
+        <p class="border-s-2 border-[#b08d57] ps-4 text-sm font-medium text-slate-200">{c.eyebrow}</p>
         <h1 class="mt-5 max-w-4xl text-white">{hero.title}</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">{hero.summary}</p>
         <div class="mt-8 flex flex-wrap gap-4">
@@ -34,55 +64,87 @@ const discussionUrl=hasForm ? '#partner-form' : `/${locale}/contact/`;
           </>}
         </div>
       </div>
-      {visual && <figure class="overflow-hidden border border-slate-600">
-        <img src="/brand/partner-workflow-1280.webp" srcset="/brand/partner-workflow-480.webp 480w, /brand/partner-workflow-768.webp 768w, /brand/partner-workflow-1280.webp 1280w" sizes="(min-width:1024px) 50vw, 100vw" alt={c.visualAlt} width="1280" height="800" fetchpriority="high" class="h-auto w-full" />
-        <figcaption class="border-t border-slate-600 p-4 text-sm text-slate-200">{c.illustrative}</figcaption>
-      </figure>}
     </div>
   </section>
   {page==='home' && proof.length>0 && <section class="border-b border-[#e2e5eb] bg-white py-6"><ul class="container-page flex flex-wrap gap-8">{proof.map((fact:string)=><li class="font-semibold">{fact}</li>)}</ul></section>}
   {page==='about' && <section class="section"><div class="container-page grid gap-8 md:grid-cols-2">
-    <article><h2>{c.aboutDubaiTitle}</h2><p class="mt-4">{c.aboutDubaiText}</p></article>
-    <article><h2>{c.aboutTeamTitle}</h2><p class="mt-4">{c.aboutTeamText}</p></article>
-    <p class="text-sm md:col-span-2">{c.authorityNote}</p>
-    <p class="text-sm md:col-span-2">{c.footerPrefix} {c.legalBoundary}</p>
+    <article class="card border-t-2 border-t-[#b08d57] p-0">
+      <picture>
+        <source type="image/avif" srcset="/images/engineering/dubai-mep-skyline-480.avif 480w, /images/engineering/dubai-mep-skyline-768.avif 768w, /images/engineering/dubai-mep-skyline-1200.avif 1200w" sizes="(min-width: 768px) 540px, calc(100vw - 2.5rem)" />
+        <source type="image/webp" srcset="/images/engineering/dubai-mep-skyline-480.webp 480w, /images/engineering/dubai-mep-skyline-768.webp 768w, /images/engineering/dubai-mep-skyline-1200.webp 1200w" sizes="(min-width: 768px) 540px, calc(100vw - 2.5rem)" />
+        <img src="/images/engineering/dubai-mep-skyline-768.webp" alt={c.dubaiVisualAlt} width="1200" height="750" loading="lazy" decoding="async" class="block aspect-[16/10] h-auto w-full border-b border-[#e2e5eb] object-cover" />
+      </picture>
+      <div class="p-6 sm:p-8"><h2>{c.aboutDubaiTitle}</h2><p class="mt-4 text-[#475569]">{c.aboutDubaiText}</p></div>
+    </article>
+    <article class="card border-t-2 border-t-[#b08d57] p-0">
+      <picture>
+        <source type="image/avif" srcset="/images/engineering/blueprint-pump-hall-480.avif 480w, /images/engineering/blueprint-pump-hall-800.avif 800w" sizes="(min-width: 768px) 540px, calc(100vw - 2.5rem)" />
+        <source type="image/webp" srcset="/images/engineering/blueprint-pump-hall-480.webp 480w, /images/engineering/blueprint-pump-hall-800.webp 800w" sizes="(min-width: 768px) 540px, calc(100vw - 2.5rem)" />
+        <img src="/images/engineering/blueprint-pump-hall-800.webp" alt={c.blueprintVisualAlt} width="800" height="1150" loading="lazy" decoding="async" class="block aspect-[16/10] h-auto w-full border-b border-[#e2e5eb] object-cover object-[center_72%]" />
+      </picture>
+      <div class="p-6 sm:p-8"><h2>{c.aboutTeamTitle}</h2><p class="mt-4 text-[#475569]">{c.aboutTeamText}</p></div>
+    </article>
+    <p class="text-sm text-[#475569] md:col-span-2">{c.authorityNote}</p>
+    <p class="border-s-2 border-[#b08d57] ps-4 text-sm text-[#475569] md:col-span-2">{c.footerPrefix} {c.legalBoundary}</p>
   </div></section>}
   {page==='partner' && <section class="section">
-    <div class="container-page max-w-4xl">
-      <h2>{c.problemTitle}</h2>
-      <p class="mt-5 max-w-3xl text-[#475569]">{c.problem}</p>
+    <div class="container-page grid items-center gap-8 md:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2>{c.problemTitle}</h2>
+        <p class="mt-5 max-w-3xl text-[#475569]">{c.problem}</p>
+      </div>
+      <div class="border border-[#e2e5eb] bg-white">
+        <picture>
+          <source type="image/avif" srcset="/images/engineering/dubai-mep-skyline-480.avif 480w, /images/engineering/dubai-mep-skyline-768.avif 768w, /images/engineering/dubai-mep-skyline-1200.avif 1200w" sizes="(min-width: 768px) 460px, calc(100vw - 2.5rem)" />
+          <source type="image/webp" srcset="/images/engineering/dubai-mep-skyline-480.webp 480w, /images/engineering/dubai-mep-skyline-768.webp 768w, /images/engineering/dubai-mep-skyline-1200.webp 1200w" sizes="(min-width: 768px) 460px, calc(100vw - 2.5rem)" />
+          <img src="/images/engineering/dubai-mep-skyline-768.webp" alt={c.dubaiVisualAlt} width="1200" height="750" loading="lazy" decoding="async" class="block aspect-[16/10] h-auto w-full object-cover" />
+        </picture>
+      </div>
     </div>
   </section>}
   {['home','partner'].includes(page) && <section class="section border-y border-[#e2e5eb] bg-white">
     <div class="container-page">
       <h2>{c.processTitle}</h2>
-      <ol class="mt-10 grid gap-8 md:grid-cols-3">
-        {c.steps.map((step, index) => <li>
-          <span class="inline-flex h-10 w-10 items-center justify-center border border-[#e2e5eb] font-semibold" aria-hidden="true">{index + 1}</span>
-          <h3 class="mt-4">{step.title}</h3>
+      <ol class="mt-10 grid gap-6 md:grid-cols-3">
+        {c.steps.map((step, index) => <li class="border border-[#e2e5eb] border-t-2 border-t-[#b08d57] bg-[#faf9f6] p-6">
+          <span class="inline-flex font-mono text-sm font-medium tracking-wider text-[#78592b]" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="mt-3">{step.title}</h3>
           <p class="mt-3 text-sm leading-relaxed text-[#475569]">{step.text}</p>
         </li>)}
       </ol>
       {page==='partner' && <div><h3 class="mt-12">{c.rolesTitle}</h3>
-      <table class="mt-5 w-full table-fixed border-collapse text-start text-sm">
+      <div class="mt-5 overflow-x-auto">
+      <table class="w-full min-w-[540px] table-fixed border-collapse text-start text-sm">
         <caption class="sr-only">{c.rolesTitle}</caption>
         <thead><tr>{c.roleHeadings.map(label => <th scope="col" class="break-words border border-[#e2e5eb] bg-[#eaf0f7] p-3 text-start">{label}</th>)}</tr></thead>
-        <tbody>{c.roles.map(row => <tr>{row.map((value,index) => index === 0
+        <tbody>{c.roles.map(row => <tr class="odd:bg-white even:bg-[#faf9f6]">{row.map((value,index) => index === 0
           ? <th scope="row" class="break-words border border-[#e2e5eb] p-3 text-start align-top">{value}</th>
           : <td class="break-words border border-[#e2e5eb] p-3 align-top text-[#475569]">{value}</td>)}</tr>)}</tbody>
-      </table></div>}
+      </table></div></div>}
     </div>
   </section>}
-  {['home','services'].includes(page) && <section class="section border-y border-[#e2e5eb] bg-white">
+  {['home','services'].includes(page) && <section class:list={["section border-b border-[#e2e5eb] bg-white", page === 'services' && "border-t"]}>
     <div class="container-page">
-      <p class="category-tag">{c.possible}</p>
+      <p class="category-tag text-[#78592b]">{c.possible}</p>
       <h2 class="mt-3">{c.possibleTitle}</h2>
       <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {c.capabilities.map((item,index) => <article class="card"><h3>{item.title}</h3>
-          {index===3 && <p class="category-tag mt-3">{c.possible}</p>}
-          <p class="mt-3 text-[#475569]">{item.text}</p>
-          {Array.isArray(portfolio?.systems?.[index]?.[locale]) && <ul class="mt-4 list-disc space-y-2 ps-5">{portfolio.systems[index][locale].filter((value:unknown)=>typeof value==='string').map((value:string)=><li>{value}</li>)}</ul>}
-        </article>)}
+        {c.capabilities.map((item,index) => {
+          const stem = capabilityStems[index];
+          const alt = c.capabilityAlts[index] ?? item.title;
+          return <article class:list={["card p-0 overflow-hidden", index === 4 && "md:col-span-2 md:grid md:grid-cols-[1fr_1.15fr] md:items-stretch"]}>
+            <picture class={index === 4 ? "block h-full" : "block"}>
+              <source type="image/avif" srcset={`/images/engineering/${stem}-480.avif 480w, /images/engineering/${stem}-800.avif 800w`} sizes={index === 4 ? "(min-width: 768px) 500px, calc(100vw - 2.5rem)" : "(min-width: 768px) 540px, calc(100vw - 2.5rem)"} />
+              <source type="image/webp" srcset={`/images/engineering/${stem}-480.webp 480w, /images/engineering/${stem}-800.webp 800w`} sizes={index === 4 ? "(min-width: 768px) 500px, calc(100vw - 2.5rem)" : "(min-width: 768px) 540px, calc(100vw - 2.5rem)"} />
+              <img src={`/images/engineering/${stem}-800.webp`} alt={alt} width="800" height="450" loading="lazy" decoding="async" class:list={["block w-full object-cover", index === 4 ? "aspect-video h-full border-b border-[#e2e5eb] md:border-b-0 md:border-e" : "aspect-video h-auto border-b border-[#e2e5eb]"]} />
+            </picture>
+            <div class="p-6 sm:p-8">
+              <h3>{item.title}</h3>
+              {index===3 && <p class="mt-3 border-s-2 border-[#b08d57] bg-[#faf9f6] px-3 py-1.5 text-xs font-semibold text-[#78592b]">{c.possible}</p>}
+              <p class="mt-3 text-[#475569]">{item.text}</p>
+              {Array.isArray(portfolio?.systems?.[index]?.[locale]) && <ul class="mt-4 list-disc space-y-2 ps-5">{portfolio.systems[index][locale].filter((value:unknown)=>typeof value==='string').map((value:string)=><li>{value}</li>)}</ul>}
+            </div>
+          </article>;
+        })}
       </div>
       <p class="mt-6 text-sm text-[#475569]">{c.deliverablesNote}</p>
       <p class="mt-6 max-w-3xl font-medium">{c.authorityNote}</p>
@@ -91,16 +153,16 @@ const discussionUrl=hasForm ? '#partner-form' : `/${locale}/contact/`;
   </section>}
   {['home','projects'].includes(page) && <section class="section" id="team-experience">
     <div class="container-page">
-      <p class="category-tag">{c.done}</p>
+      <p class="category-tag text-[#78592b]">{c.done}</p>
       <h2 class="mt-3">{c.doneTitle}</h2>
       <CaseCards locale={locale} />
     </div>
   </section>}
-  {page==='home' && <section class="section">
+  {page==='home' && <section class="section border-t border-[#e2e5eb] bg-white">
     <div class="container-page">
       <h2>{c.benefitsTitle}</h2>
-      <div class="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {c.benefits.map(item => <article><h3>{item.title}</h3><p class="mt-3 text-[#475569]">{item.text}</p></article>)}
+      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {c.benefits.map(item => <article class="border-t-2 border-[#e2e5eb] pt-5"><h3 class="text-lg">{item.title}</h3><p class="mt-3 text-sm leading-relaxed text-[#475569]">{item.text}</p></article>)}
       </div>
     </div>
   </section>}
