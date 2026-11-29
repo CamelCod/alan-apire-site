@@ -30,9 +30,9 @@
       "summary": "Your client, your licence and your sign-off stay with you. Alanpire and the engineering team prepare the agreed drawings, calculations and documents for your review."
     },
     "about": {
-      "eyebrow": "Dubai coordination for OOO Energodiagnostika",
-      "title": "Dubai Coordination. Twenty-Five Years of Design Practice.",
-      "summary": "The engineers' experience comes from OOO Energodiagnostika (established 2001, Orenburg, Russia). It covers heat networks, boiler plants, water systems and environmental studies. Alanpire handles your brief, communication and document delivery in Dubai."
+      "eyebrow": "Outsourced engineering support, coordinated from Dubai",
+      "title": "Experienced Engineers. Technical Support for UAE Projects.",
+      "summary": "Add engineering capacity for technical studies, calculations and drawings. Alanpire coordinates from Dubai. Your licensed UAE team keeps sign-off and submissions."
     },
     "services": {
       "eyebrow": "Capability, not past UAE work",
@@ -154,13 +154,91 @@
       "text": "Your licensed UAE consultant or contractor keeps approval and stamping."
     }
   ],
-  "aboutDubaiLabel": "Dubai coordination",
-  "aboutDubaiTitle": "Alanpire in Dubai",
-  "aboutDubaiText": "We handle your brief, scope, communication and delivery of the agreed documents. You deal with one contact in Dubai.",
-  "aboutTeamLabel": "Engineering team",
-  "aboutTeamTitle": "The engineering team",
-  "aboutTeamText": "The team's experience comes from OOO Energodiagnostika, established in 2001 in Orenburg, Russia. It covers heat networks, boiler plants, water systems and environmental studies. We name who prepares your work before it starts.",
+  "aboutPage": {
+    "whoWeAre": {
+      "title": "An engineering team behind your project team",
+      "text": "Alanpire gives UAE consultants and contractors access to experienced engineers for agreed technical work. Our focus is technical support to project teams. Alanpire manages the brief, communication and delivery from Dubai. You know who will prepare the work before it starts."
+    },
+    "background": {
+      "title": "Experience behind the work",
+      "text": "The team's experience comes from OOO Energodiagnostika, a separate company established in 2001 in Orenburg, Russia. It covers heat networks, boiler plants, water systems and environmental studies. We are now opening this experience to UAE partners."
+    },
+    "whoWeSupport": {
+      "title": "Support for the teams delivering UAE projects",
+      "items": [
+        {
+          "title": "Engineering consultants",
+          "text": "Extra capacity for agreed technical packages. You review the work and keep responsibility for professional sign-off."
+        },
+        {
+          "title": "Contractors",
+          "text": "Technical documents and coordination to support your project team and its licensed consultant."
+        },
+        {
+          "title": "Public-sector projects",
+          "text": "Technical input through the appointed licensed consultant or contractor, subject to project and procurement rules."
+        }
+      ]
+    },
+    "outsourceScope": {
+      "title": "Technical work, defined before it starts",
+      "items": [
+        "Technical studies and environmental assessment inputs",
+        "Thermal and hydraulic calculations",
+        "Drawings, layouts and 2D/3D coordination support",
+        "BOQ, technical specifications and equipment datasheets",
+        "Project documentation and coordination"
+      ],
+      "note": "These are capabilities, not claims of past UAE work. We accept each package only after checking its scope, licence and permit requirements. Ask about related technical work, and we will check whether we can support it.",
+      "servicesLink": "See our services"
+    },
+    "whyOutsource": {
+      "title": "More engineering capacity. No permanent team to build.",
+      "items": [
+        {
+          "title": "Clear cost",
+          "text": "Pay for the agreed package, not a permanent team."
+        },
+        {
+          "title": "Relevant experience",
+          "text": "Know who will prepare your work before it starts."
+        },
+        {
+          "title": "One Dubai contact",
+          "text": "Keep your brief, questions and delivery in one place."
+        },
+        {
+          "title": "Clear scope",
+          "text": "Agree the documents, review points and responsibilities in writing before work starts."
+        }
+      ]
+    },
+    "rolesLimits": {
+      "title": "Clear roles from the start",
+      "alanpireTitle": "Alanpire and the engineering team",
+      "alanpireText": "Prepare and coordinate the agreed technical inputs, within Alanpire's licensed activities and the written scope.",
+      "partnerTitle": "Your licensed UAE team",
+      "partnerText": "Reviews the work and keeps responsibility for professional sign-off, stamping, authority submissions, NOCs and any local licences or permits required.",
+      "text": "Our support does not replace local licences, permits or accreditation. If the required authorisation is not in place, we do not start that work."
+    },
+    "cta": {
+      "title": "Need more engineering capacity?",
+      "text": "Tell us the system, location, project stage and documents you need. We will check the fit and agree the next step. Ask for an NDA before sharing confidential files."
+    }
+  },
   "teamTitle": "Meet the team",
+  "contactPage": {
+    "personnel": {
+      "eyebrow": "Leadership",
+      "title": "Key Personnel",
+      "portraitAlt": "Portrait of {name}",
+      "noprizNote": "NOPRIZ is a Russian professional register. It is not a UAE engineering registration or licence."
+    },
+    "details": {
+      "eyebrow": "Contact",
+      "title": "Let us discuss your next project"
+    }
+  },
   "held": "Licensed partner responsibilities",
   "exclusionsTitle": "What we do not do",
   "exclusions": [

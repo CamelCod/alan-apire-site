@@ -4,11 +4,15 @@ import Base from './Base.astro';
 import PageHero from '../components/PageHero.astro';
 import PartnerSite from './PartnerSite.astro';
 import { PAGES, type PageKey } from '../i18n/pages';
+import { approvedTeam } from '../lib/approved-content';
 interface Props { locale: Locale; page: PageKey; }
 const { locale, page } = Astro.props;
 const t = PAGES[page][locale];
 const isPolicy = page === 'privacy' || page === 'terms';
-if (['team','careers'].includes(page)) return Astro.redirect(`/${locale}/about/`,301);
+if (page === 'team') {
+  return Astro.redirect(approvedTeam().length > 0 ? `/${locale}/contact/#key-personnel` : `/${locale}/about/`, 301);
+}
+if (page === 'careers') return Astro.redirect(`/${locale}/about/`, 301);
 if (page === 'industries') return Astro.redirect(`/${locale}/services/`,301);
 ---
 {isPolicy ? <Base locale={locale} page={page}>

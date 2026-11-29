@@ -1,4 +1,4 @@
 ---
-import Page from '../../../layouts/Page.astro';
+import { approvedTeam } from '../../../lib/approved-content';
+return Astro.redirect(approvedTeam().length > 0 ? '/ru/contact/#key-personnel' : '/ru/about/', 301);
 ---
-<Page locale="ru" page="team" />
