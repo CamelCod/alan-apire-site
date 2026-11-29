@@ -12,6 +12,7 @@ export interface HeroImageSource {
   flipRtl?: boolean;
   sizes?: string;
   avif?: boolean;
+  motion?: boolean;
   caption?: string;
 }
 
@@ -70,7 +71,7 @@ const avifSrcset =
       class="pointer-events-none absolute inset-0 -z-10 overflow-hidden forced-colors:hidden"
       aria-hidden={image.alt ? undefined : 'true'}
     >
-      <picture>
+      <picture class:list={[image.motion !== false && 'hero-motion-loop motion-reduce:animate-none']}>
         {image.mobileSrcBase && (
           <>
             {image.avif !== false && (
