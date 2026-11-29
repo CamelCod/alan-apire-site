@@ -6,9 +6,18 @@
 @layer base {
   :root {
     --header-h: 4.5rem;
-    --bg-warm: #faf9f6;
+    --bg-warm: #f4f2ec;
+    --paper: #f4f2ec;
+    --paper-raised: #fbfaf6;
+    --ink: #0b1930;
+    --ink-soft: #3d4a60;
+    --rule: #d3d5d9;
+    --rule-strong: #b9bdc4;
+    --signal: #b08d57;
+    --signal-deep: #8a6a3a;
+    --mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
     --text-navy: #0b1930;
-    --border-hairline: #e2e5eb;
+    --border-hairline: #d3d5d9;
   }
 
   html {
@@ -18,6 +27,7 @@
   }
 
   body {
+    overflow-x: clip;
     background-color: var(--bg-warm);
     color: var(--text-navy);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -99,48 +109,111 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0b4ea2;
+    outline: 2px solid var(--signal-deep);
     outline-offset: 2px;
   }
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 text-sm font-medium transition-colors min-h-[44px];
+  @apply inline-flex items-center justify-center gap-3 px-5 py-2.5 text-sm font-medium transition-colors min-h-[44px];
 }
 
 @layer components {
-  .container-page {
-    @apply container max-w-6xl;
+  /* ---------- Frame system (blueprint sheet) ----------
+     The page sits in one framed column with vertical rules. Sections stack as
+     rows separated by hairlines; content lives in ruled cells. */
+  .shell {
+    @apply mx-auto w-full max-w-[1440px] border-x border-[var(--rule)];
   }
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12;
+  }
+  .row {
+    @apply relative border-b border-[var(--rule)];
+  }
+  .cell {
+    @apply border-[var(--rule)] p-6 sm:p-8;
+  }
+  .blueprint {
+    background-image:
+      linear-gradient(to right, rgb(11 25 48 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 25 48 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .guides {
+    background-image:
+      linear-gradient(to right, transparent calc(50% - 0.5px), rgb(11 25 48 / 0.09) calc(50% - 0.5px), rgb(11 25 48 / 0.09) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  }
+  .dash-x { border-top: 1px dashed var(--rule-strong); }
+  .dash-y { border-inline-start: 1px dashed var(--rule-strong); }
 
-  /* Plain, editorial buttons: no gradients, no pills, subtle hover color */
+  /* Crosshair registration marks at a frame's corners */
+  .marks { @apply relative; }
+  .mark {
+    @apply pointer-events-none absolute z-10 block h-3 w-3 text-[var(--ink)];
+  }
+  .mark::before, .mark::after { content: ''; @apply absolute bg-current; }
+  .mark::before { @apply start-1/2 top-0 h-full w-px; }
+  .mark::after { @apply start-0 top-1/2 h-px w-full; }
+  .mark-ts { top: -6px; inset-inline-start: -6px; }
+  .mark-te { top: -6px; inset-inline-end: -6px; }
+  .mark-bs { bottom: -6px; inset-inline-start: -6px; }
+  .mark-be { bottom: -6px; inset-inline-end: -6px; }
+
+  /* ---------- Type ---------- */
+  .mono-label, .category-tag, .eyebrow {
+    font-family: var(--mono);
+    @apply text-[0.72rem] font-medium leading-snug text-[var(--ink-soft)];
+  }
+  :not([dir='rtl']) :is(.mono-label, .category-tag, .eyebrow) { letter-spacing: 0.08em; text-transform: uppercase; }
+  [dir='rtl'] :is(.mono-label, .category-tag, .eyebrow) { font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; @apply text-[0.8rem]; }
+
+  .display {
+    @apply font-semibold text-[var(--ink)];
+    font-size: clamp(2.1rem, 4.6vw, 4rem);
+    line-height: 1.02;
+  }
+  :not([dir='rtl']) .display { letter-spacing: -0.025em; text-transform: uppercase; }
+  [dir='rtl'] .display { line-height: 1.3; font-size: clamp(2rem, 4vw, 3.4rem); }
+
+  .statement {
+    @apply font-semibold text-[var(--ink)];
+    font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+    line-height: 1.12;
+  }
+  :not([dir='rtl']) .statement { letter-spacing: -0.015em; text-transform: uppercase; }
+  [dir='rtl'] .statement { line-height: 1.45; }
+
+  .lede { @apply text-[1.0625rem] leading-relaxed text-[var(--ink-soft)]; }
+
+  /* ---------- Buttons ---------- */
   .btn-primary {
-    @apply btn bg-[#0b4ea2] text-white hover:bg-[#083c7d];
+    @apply btn bg-[var(--signal)] text-[var(--ink)] hover:bg-[#c7a56f];
   }
   .btn-outline {
-    @apply btn border border-[#e2e5eb] bg-white text-[#0b1930] hover:bg-[#f3f2ee];
+    @apply btn border border-[var(--rule-strong)] bg-[var(--paper-raised)] text-[var(--ink)] hover:bg-white;
   }
-
-  .section {
-    @apply py-16 sm:py-24;
+  .btn-ink {
+    @apply btn bg-[var(--ink)] text-white hover:bg-[#1b2a47];
   }
-
-  /* Editorial Category Tag: small label above headlines */
-  .category-tag {
-    @apply text-xs font-semibold text-[#64748b];
+  .btn-arrow {
+    @apply -me-2 flex h-full items-center border-s border-current/30 ps-3;
   }
+  [dir='rtl'] .flip-rtl { transform: scaleX(-1); }
 
-  .eyebrow {
-    @apply text-xs font-semibold text-[#64748b];
-  }
+  /* ---------- Ticker ---------- */
+  .ticker { @apply flex overflow-hidden; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+  .ticker-track { @apply flex shrink-0 items-center gap-8 pe-8; animation: ticker 38s linear infinite; }
+  [dir='rtl'] .ticker-track { animation-name: ticker-rtl; }
+  @keyframes ticker { to { transform: translateX(-100%); } }
+  @keyframes ticker-rtl { to { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
-  /* Editorial Card: 1px hairline steel divider, white background, no drop shadow */
+  /* ---------- Legacy helpers kept for unchanged templates ---------- */
+  .section { @apply py-16 sm:py-24; }
   .card {
-    @apply rounded-none border border-[#e2e5eb] bg-white p-6 sm:p-8;
+    @apply rounded-none border border-[var(--rule)] bg-[var(--paper-raised)] p-6 sm:p-8;
     box-shadow: none !important;
   }
-
-  .prose-tight p {
-    @apply text-[1.0625rem] leading-relaxed text-[#334155];
-  }
+  .prose-tight p { @apply text-[1.0625rem] leading-relaxed text-[var(--ink-soft)]; }
 }

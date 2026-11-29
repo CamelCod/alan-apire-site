@@ -19,32 +19,44 @@ const siblings = await getCollection('projects', entry => entry.data.translation
 const altPaths = Object.fromEntries(siblings.map(entry => [entry.data.locale,`/${entry.data.locale}/projects/${entry.id}`]));
 ---
 <Base locale={locale} page="projects" title={`${d.title} | Alanpire`} description={d.summary} canonicalPath={`/${locale}/projects/${project.id}`} altPaths={altPaths}>
-  <section class="section">
-    <div class="container-page max-w-4xl">
-      <p class="category-tag">{c.done}</p>
-      <h1 class="mt-4">{d.title}</h1>
-      <p class="mt-5 text-lg text-[#475569]">{d.summary}</p>
-      <p class="mt-5">{c.scopeLabel}: {d.scope}</p>
-      <p class="mt-3">{c.roleLabel}: {d.role}</p>
-      <p class="mt-6 border-s-4 border-[#0b4ea2] bg-white p-5">{c.attribution}</p>
-      {d.year && <p class="mt-5">{d.location} · {c.yearLabel}: <bdi>{d.year}</bdi></p>}
-      {d.coverUrl && <figure class="mt-8 max-w-[400px] border border-[#e2e5eb] bg-white">
-        <img src={d.coverUrl} alt={d.coverAlt ?? ''} width="400" height="225" decoding="async" class="h-auto w-full" />
-        <figcaption class="p-4 text-sm text-[#475569]">{c.illustrative}</figcaption>
-      </figure>}
-      {!d.coverUrl && d.cover && <figure class="mt-8 max-w-[400px] border border-[#e2e5eb] bg-white">
-        <Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[320,400]} sizes="(max-width:440px) calc(100vw - 40px), 400px" format="webp" class="h-auto w-full" />
-        <figcaption class="p-4 text-sm text-[#475569]">{c.illustrative}</figcaption>
-      </figure>}
-      <div class="prose-tight mt-10 space-y-6"><Content /></div>
-      <p class="category-tag mt-12">{c.possible}</p>
-      <p class="mt-4">{c.authorityNote}</p>
-      <p class="category-tag mt-8">{c.held}</p>
-      <p class="mt-4">{c.legalBoundary}</p>
-      <div class="mt-10 flex flex-wrap gap-4"><a class="btn-primary" data-partner-cta="discussion" href="#partner-form">{c.primary}</a><a class="btn-outline" data-partner-cta="brief" href="#capability-request">{c.brief}</a></div>
+  <div class="shell">
+  <section class="row grid lg:grid-cols-[1.6fr_1fr]">
+    <div class="cell border-b lg:border-b-0 lg:border-e">
+      <p class="mono-label"><a class="hover:text-[var(--ink)]" href={`/${locale}/projects/`}>{c.done}</a></p>
+      <h1 class="display mt-6 !text-[clamp(2rem,4vw,3.2rem)]">{d.title}</h1>
+      <p class="lede mt-6 max-w-2xl">{d.summary}</p>
     </div>
+    <dl class="grid content-start">
+      <div class="cell border-b"><dt class="mono-label">{c.scopeLabel}</dt><dd class="mt-2">{d.scope}</dd></div>
+      <div class="cell border-b"><dt class="mono-label">{c.roleLabel}</dt><dd class="mt-2">{d.role}</dd></div>
+      {d.year && <div class="cell border-b"><dt class="mono-label">{c.yearLabel}</dt><dd class="mt-2">{d.location} · <bdi>{d.year}</bdi></dd></div>}
+      <div class="cell text-sm text-[var(--ink-soft)]">{c.attribution}</div>
+    </dl>
   </section>
-  <section class="section border-t border-[#e2e5eb]" id="partner-form">
-    <div class="container-page max-w-4xl"><h2>{c.form.title}</h2><p class="mt-4">{c.form.intro}</p><div class="mt-8"><ContactForm locale={locale} /></div></div>
+  {(d.coverUrl || d.cover) && <section class="row p-4 sm:p-6"><div class="marks blueprint relative border border-[var(--rule)] px-5 py-10 sm:px-10">
+    <span class="mark mark-ts"></span><span class="mark mark-te"></span><span class="mark mark-bs"></span><span class="mark mark-be"></span>
+    {d.coverUrl && <figure class="mx-auto max-w-[400px]">
+      <img src={d.coverUrl} alt={d.coverAlt ?? ''} width="400" height="225" decoding="async" class="h-auto w-full border border-[var(--rule)]" />
+      <figcaption class="mono-label mt-3 text-center">{c.illustrative}</figcaption>
+    </figure>}
+    {!d.coverUrl && d.cover && <figure class="mx-auto max-w-[400px]">
+      <Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[320,400]} sizes="(max-width:440px) calc(100vw - 40px), 400px" format="webp" class="h-auto w-full border border-[var(--rule)]" />
+      <figcaption class="mono-label mt-3 text-center">{c.illustrative}</figcaption>
+    </figure>}
+  </div></section>}
+  <section class="row grid lg:grid-cols-[1fr_2fr]">
+    <aside class="cell border-b lg:border-b-0 lg:border-e">
+      <p class="mono-label">{c.possible}</p>
+      <p class="mt-3 text-sm">{c.authorityNote}</p>
+      <p class="mono-label mt-8">{c.held}</p>
+      <p class="mt-3 text-sm">{c.legalBoundary}</p>
+      <div class="mt-8 flex flex-wrap gap-3"><a class="btn-primary" data-partner-cta="discussion" href="#partner-form">{c.primary}</a><a class="btn-outline" data-partner-cta="brief" href="#capability-request">{c.brief}</a></div>
+    </aside>
+    <div class="prose-tight cell max-w-3xl space-y-6"><Content /></div>
   </section>
+  <section class="row grid lg:grid-cols-[1fr_1.6fr]" id="partner-form">
+    <div class="cell blueprint border-b lg:border-b-0 lg:border-e"><h2 class="statement">{c.form.title}</h2><p class="lede mt-5">{c.form.intro}</p></div>
+    <div class="cell"><ContactForm locale={locale} /></div>
+  </section>
+  </div>
 </Base>

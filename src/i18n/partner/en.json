@@ -101,5 +101,6 @@
   "scopeLabel":"Scope",
   "roleLabel":"Team role",
   "yearLabel":"Year / period",
-  "caseAction":"Discuss a similar project"
+  "caseAction":"Discuss a similar project",
+  "ui": {"sideStart": "Industrial projects in the UAE", "sideEnd": "Coordinated from Dubai", "processLabel": "Process", "benefitsLabel": "Why Alanpire", "ctaTitle": "Bring your project brief to Dubai", "ctaText": "Tell us the project type, location and timeline. We reply with next steps and agree the scope before any work starts.", "footerCompany": "Company", "footerContact": "Contact", "footerAddress": "Address", "footerLegal": "Legal", "backToTop": "Back to top"}
 }

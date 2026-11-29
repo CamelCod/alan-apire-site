@@ -1,0 +1,22 @@
+---
+/** Original line drawing of an elevated water tank on a braced frame. Decorative. */
+interface Props { class?: string; }
+const { class: className = '' } = Astro.props;
+const braces = [180, 250, 320];
+---
+<svg viewBox="0 0 600 420" class={className} aria-hidden="true" focusable="false" dir="ltr" fill="none" stroke="#0b1930" stroke-width="1.4" stroke-linecap="square">
+  <circle cx="380" cy="110" r="70" fill="#b08d57" stroke="none" />
+  <path d="M230 180v210M370 180v210" />
+  {braces.map(y => <path d={`M230 ${y}l140 70M370 ${y}l-140 70`} stroke-opacity="0.55" />)}
+  {braces.map(y => <path d={`M230 ${y}h140`} />)}
+  <path d="M210 120h180v60H210z" fill="#f4f2ec" />
+  <path d="M200 120l100-46 100 46" fill="#f4f2ec" />
+  <path d="M300 74V52M290 52h20" />
+  <path d="M210 150h180" stroke-opacity="0.45" />
+  <path d="M390 380h120M400 390h110" />
+  <rect x="440" y="372" width="10" height="10" fill="#b08d57" stroke="none" />
+  <path d="M60 390h480" stroke-width="1.8" />
+  <path d="M120 360h80v30h-80z" fill="#f4f2ec" />
+  <path d="M60 404h480" stroke-width="1" stroke-dasharray="2 6" />
+  <text x="404" y="140" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#3d4a60" stroke="none">+18.5</text>
+</svg>

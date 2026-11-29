@@ -5,6 +5,8 @@ import Base from './Base.astro';
 import { PARTNER_COPY } from '../i18n/partner';
 import ContactForm from '../components/ContactForm.astro';
 import CaseCards from '../components/CaseCards.astro';
+import PlantDrawing from '../components/drawings/PlantDrawing.astro';
+import TowerDrawing from '../components/drawings/TowerDrawing.astro';
 import { approvedPortfolio, approvedTeam } from '../lib/approved-content';
 interface Props { locale: Locale; page: PageKey; }
 const { locale, page } = Astro.props;
@@ -16,112 +18,191 @@ const team=approvedTeam();
 const hasForm=['home','contact','partner'].includes(page);
 const visual=['home','partner'].includes(page);
 const discussionUrl=hasForm ? '#partner-form' : `/${locale}/contact/`;
+const pad=(n:number)=>String(n).padStart(2,'0');
+const tickerItems=[...c.steps.map(s=>s.title),...c.benefits.map(b=>b.title)];
+const arrow='M2 8h11M9 4l4 4-4 4';
 ---
 <Base locale={locale} page={page}>
-  <section class="border-b border-[#e2e5eb] bg-[#0b1930] text-white">
-    <div class:list={["container-page grid items-center gap-10 py-16 sm:py-24",visual && "lg:grid-cols-[1.4fr_1fr]"]}>
-      <div>
-        <p class="text-sm font-medium text-slate-300">{c.eyebrow}</p>
-        <h1 class="mt-5 max-w-4xl text-white">{hero.title}</h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">{hero.summary}</p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          {page==='home' ? <>
-            <a class="btn-primary" data-partner-cta="experience" href={`/${locale}/projects/`}>{c.experienceCta}</a>
-            <a class="btn-outline" data-partner-cta="discussion" href={discussionUrl}>{c.primary}</a>
-          </> : <>
-            <a class="btn-primary" data-partner-cta="discussion" href={discussionUrl}>{c.primary}</a>
-            <a class="btn-outline" data-partner-cta="brief" href={`/${locale}/contact/#capability-request`}>{c.brief}</a>
-          </>}
+  <div class="shell">
+
+  {visual ? <section class="row" aria-labelledby="page-title">
+    {/* Framed drawing sheet */}
+    <div class="marks blueprint relative mx-4 mt-4 border border-[var(--rule)] sm:mx-6 sm:mt-6">
+      <span class="mark mark-ts"></span><span class="mark mark-te"></span><span class="mark mark-bs"></span><span class="mark mark-be"></span>
+      <p class="mono-label absolute start-4 top-3"><bdi dir="ltr">X: 25.12° · Y: 55.38°</bdi></p>
+      <p class="mono-label absolute end-4 top-3 hidden sm:block">{c.eyebrow}</p>
+      <div class="px-4 pb-6 pt-12 sm:px-10 sm:pt-14">
+        <PlantDrawing class="mx-auto block h-auto w-full max-w-5xl" />
+      </div>
+    </div>
+    {/* Headline bar */}
+    <div class="mt-4 grid border-t border-[var(--rule)] sm:mt-6 lg:grid-cols-[1.7fr_1fr_auto]">
+      <div class="cell border-b lg:border-b-0 lg:border-e">
+        <h1 id="page-title" class="display max-w-4xl">{hero.title}</h1>
+      </div>
+      <div class="cell flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-e">
+        <p class="lede">{hero.summary}</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:w-60 lg:grid-cols-1">
+        {page==='home' ? <>
+          <a class="group flex min-h-[6rem] flex-col justify-between border-b border-[var(--rule)] p-5 text-[var(--signal-deep)] hover:bg-[var(--ink)] hover:text-white sm:border-e lg:border-e-0" data-partner-cta="discussion" href={discussionUrl}><span class="mono-label !text-current">{c.primary}</span><svg class="flip-rtl self-end" width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d={arrow} /></svg></a>
+          <a class="group flex min-h-[6rem] flex-col justify-between p-5 hover:bg-[var(--paper-raised)]" data-partner-cta="experience" href={`/${locale}/projects/`}><span class="mono-label !text-current">{c.experienceCta}</span><svg class="flip-rtl self-end" width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d={arrow} /></svg></a>
+        </> : <>
+          <a class="group flex min-h-[6rem] flex-col justify-between border-b border-[var(--rule)] p-5 text-[var(--signal-deep)] hover:bg-[var(--ink)] hover:text-white sm:border-e lg:border-e-0" data-partner-cta="discussion" href={discussionUrl}><span class="mono-label !text-current">{c.primary}</span><svg class="flip-rtl self-end" width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d={arrow} /></svg></a>
+          <a class="group flex min-h-[6rem] flex-col justify-between p-5 hover:bg-[var(--paper-raised)]" data-partner-cta="brief" href={`/${locale}/contact/#capability-request`}><span class="mono-label !text-current">{c.brief}</span><svg class="flip-rtl self-end" width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d={arrow} /></svg></a>
+        </>}
+      </div>
+    </div>
+    {/* Ticker */}
+    <div class="ticker border-t border-[var(--rule)] py-3" aria-hidden="true">
+      {[0,1].map(() => <ul class="ticker-track">{tickerItems.map(item => <li class="mono-label flex items-center gap-3 whitespace-nowrap"><span class="inline-block h-2 w-2 rounded-full border border-[var(--signal-deep)]"></span>{item}</li>)}</ul>)}
+    </div>
+  </section> : <section class="row" aria-labelledby="page-title">
+    {/* Statement band with side labels */}
+    <div class="grid lg:grid-cols-[1fr_2.6fr_1fr]">
+      <div class="hidden flex-col justify-center border-e border-[var(--rule)] lg:flex"><p class="mono-label dash-x px-5 pt-2">{c.ui.sideStart}</p></div>
+      <div class="px-5 py-16 text-center sm:px-10 sm:py-24">
+        <p class="mono-label">{c.eyebrow}</p>
+        <h1 id="page-title" class="display mx-auto mt-6 max-w-3xl !text-[clamp(2rem,4vw,3.4rem)]">{hero.title}</h1>
+        <p class="lede mx-auto mt-6 max-w-2xl">{hero.summary}</p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <a class="btn-primary" data-partner-cta="discussion" href={discussionUrl}>{c.primary}<span class="btn-arrow"><svg class="flip-rtl" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d={arrow} /></svg></span></a>
+          <a class="btn-outline" data-partner-cta="brief" href={`/${locale}/contact/#capability-request`}>{c.brief}</a>
         </div>
       </div>
-      {visual && <figure class="overflow-hidden border border-slate-600">
-        <img src="/brand/partner-workflow-1280.webp" srcset="/brand/partner-workflow-480.webp 480w, /brand/partner-workflow-768.webp 768w, /brand/partner-workflow-1280.webp 1280w" sizes="(min-width:1024px) 50vw, 100vw" alt={c.visualAlt} width="1280" height="800" fetchpriority="high" class="h-auto w-full" />
-        <figcaption class="border-t border-slate-600 p-4 text-sm text-slate-200">{c.illustrative}</figcaption>
-      </figure>}
-    </div>
-  </section>
-  {page==='home' && proof.length>0 && <section class="border-b border-[#e2e5eb] bg-white py-6"><ul class="container-page flex flex-wrap gap-8">{proof.map((fact:string)=><li class="font-semibold">{fact}</li>)}</ul></section>}
-  {page==='about' && <section class="section"><div class="container-page grid gap-8 md:grid-cols-2">
-    <article><h2>{c.aboutDubaiTitle}</h2><p class="mt-4">{c.aboutDubaiText}</p></article>
-    <article><h2>{c.aboutTeamTitle}</h2><p class="mt-4">{c.aboutTeamText}</p></article>
-    <p class="text-sm md:col-span-2">{c.authorityNote}</p>
-    <p class="text-sm md:col-span-2">{c.footerPrefix} {c.legalBoundary}</p>
-  </div></section>}
-  {page==='partner' && <section class="section">
-    <div class="container-page max-w-4xl">
-      <h2>{c.problemTitle}</h2>
-      <p class="mt-5 max-w-3xl text-[#475569]">{c.problem}</p>
+      <div class="hidden flex-col justify-center border-s border-[var(--rule)] lg:flex"><p class="mono-label dash-x px-5 pt-2 text-end">{c.ui.sideEnd}</p></div>
     </div>
   </section>}
-  {['home','partner'].includes(page) && <section class="section border-y border-[#e2e5eb] bg-white">
-    <div class="container-page">
-      <h2>{c.processTitle}</h2>
-      <ol class="mt-10 grid gap-8 md:grid-cols-3">
-        {c.steps.map((step, index) => <li>
-          <span class="inline-flex h-10 w-10 items-center justify-center border border-[#e2e5eb] font-semibold" aria-hidden="true">{index + 1}</span>
-          <h3 class="mt-4">{step.title}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-[#475569]">{step.text}</p>
+
+  {page==='home' && proof.length>0 && <section class="row grid sm:grid-cols-[12rem_1fr]">
+    <p class="mono-label cell border-b sm:border-b-0 sm:border-e">{c.done}</p>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-4">{proof.map((fact:string)=><li class="cell border-b font-semibold sm:border-e">{fact}</li>)}</ul>
+  </section>}
+
+  {page==='about' && <section class="row">
+    <div class="grid md:grid-cols-2">
+      <article class="cell border-b md:border-b-0 md:border-e"><p class="mono-label">01</p><h2 class="statement mt-4">{c.aboutDubaiTitle}</h2><p class="lede mt-5">{c.aboutDubaiText}</p></article>
+      <article class="cell"><p class="mono-label">02</p><h2 class="statement mt-4">{c.aboutTeamTitle}</h2><p class="lede mt-5">{c.aboutTeamText}</p></article>
+    </div>
+    <div class="cell border-t text-sm">
+      <p class="font-medium">{c.authorityNote}</p>
+      <p class="mt-3 text-[var(--ink-soft)]"><bdi dir="ltr">{c.footerPrefix}</bdi> {c.legalBoundary}</p>
+    </div>
+  </section>}
+
+  {page==='partner' && <section class="row grid lg:grid-cols-[1fr_2fr]">
+    <p class="mono-label cell border-b lg:border-b-0 lg:border-e">{c.problemTitle}</p>
+    <p class="statement cell">{c.problem}</p>
+  </section>}
+
+  {['home','partner'].includes(page) && <section class="row" aria-labelledby="process-title">
+    <div class="grid lg:grid-cols-2">
+      <div class="cell flex flex-col justify-between gap-10 border-b lg:border-b-0 lg:border-e">
+        <div>
+          <p class="mono-label">{c.ui.processLabel}</p>
+          <h2 id="process-title" class="statement mt-4">{c.processTitle}</h2>
+        </div>
+        <TowerDrawing class="mx-auto block h-auto w-full max-w-md" />
+      </div>
+      <ol class="self-center">
+        {c.steps.map((step, index) => <li class="grid grid-cols-[1fr_auto] border-b border-[var(--rule)] last:border-b-0">
+          <div class="p-6 sm:p-8">
+            <h3 class="mono-label !text-[0.8rem] !text-[var(--ink)]">{step.title}</h3>
+            <p class="mt-3 text-[var(--ink-soft)]">{step.text}</p>
+          </div>
+          <span class="flex w-20 items-center justify-center border-s border-[var(--rule)]" aria-hidden="true"><span class="flex h-10 w-10 items-center justify-center border border-[var(--rule-strong)] font-mono text-sm">{pad(index+1)}</span></span>
         </li>)}
       </ol>
-      {page==='partner' && <div><h3 class="mt-12">{c.rolesTitle}</h3>
-      <table class="mt-5 w-full table-fixed border-collapse text-start text-sm">
+    </div>
+    {page==='partner' && <div class="cell border-t">
+      <h3 class="mono-label !text-[0.8rem] !text-[var(--ink)]">{c.rolesTitle}</h3>
+      <div class="mt-5 overflow-x-auto">
+      <table class="w-full min-w-[36rem] table-fixed border-collapse text-start text-sm">
         <caption class="sr-only">{c.rolesTitle}</caption>
-        <thead><tr>{c.roleHeadings.map(label => <th scope="col" class="break-words border border-[#e2e5eb] bg-[#eaf0f7] p-3 text-start">{label}</th>)}</tr></thead>
+        <thead><tr>{c.roleHeadings.map(label => <th scope="col" class="break-words border border-[var(--rule)] bg-[var(--paper-raised)] p-3 text-start font-semibold">{label}</th>)}</tr></thead>
         <tbody>{c.roles.map(row => <tr>{row.map((value,index) => index === 0
-          ? <th scope="row" class="break-words border border-[#e2e5eb] p-3 text-start align-top">{value}</th>
-          : <td class="break-words border border-[#e2e5eb] p-3 align-top text-[#475569]">{value}</td>)}</tr>)}</tbody>
-      </table></div>}
-    </div>
-  </section>}
-  {['home','services'].includes(page) && <section class="section border-y border-[#e2e5eb] bg-white">
-    <div class="container-page">
-      <p class="category-tag">{c.possible}</p>
-      <h2 class="mt-3">{c.possibleTitle}</h2>
-      <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {c.capabilities.map((item,index) => <article class="card"><h3>{item.title}</h3>
-          {index===3 && <p class="category-tag mt-3">{c.possible}</p>}
-          <p class="mt-3 text-[#475569]">{item.text}</p>
-          {Array.isArray(portfolio?.systems?.[index]?.[locale]) && <ul class="mt-4 list-disc space-y-2 ps-5">{portfolio.systems[index][locale].filter((value:unknown)=>typeof value==='string').map((value:string)=><li>{value}</li>)}</ul>}
-        </article>)}
+          ? <th scope="row" class="break-words border border-[var(--rule)] p-3 text-start align-top font-medium">{value}</th>
+          : <td class="break-words border border-[var(--rule)] p-3 align-top text-[var(--ink-soft)]">{value}</td>)}</tr>)}</tbody>
+      </table>
       </div>
-      <p class="mt-6 text-sm text-[#475569]">{c.deliverablesNote}</p>
-      <p class="mt-6 max-w-3xl font-medium">{c.authorityNote}</p>
-      <p class="mt-3 max-w-3xl text-sm text-[#475569]">{c.accreditationNote}</p>
+    </div>}
+  </section>}
+
+  {['home','services'].includes(page) && <section class="row" aria-labelledby="capabilities-title">
+    <div class="grid border-b border-[var(--rule)] lg:grid-cols-[1fr_2fr]">
+      <p class="mono-label cell border-b lg:border-b-0 lg:border-e">{c.possible}</p>
+      <h2 id="capabilities-title" class="statement cell">{c.possibleTitle}</h2>
+    </div>
+    <div class="grid gap-px bg-[var(--rule)] md:grid-cols-2 lg:grid-cols-3">
+      {c.capabilities.map((item,index) => <article class="flex flex-col bg-[var(--paper)] p-6 sm:p-8">
+        <p class="mono-label"><bdi dir="ltr">{pad(index+1)} / {pad(c.capabilities.length)}</bdi></p>
+        <h3 class="mt-8">{item.title}</h3>
+        <p class="mt-3 text-[var(--ink-soft)]">{item.text}</p>
+        {Array.isArray(portfolio?.systems?.[index]?.[locale]) && <ul class="mt-4 list-disc space-y-2 ps-5">{portfolio.systems[index][locale].filter((value:unknown)=>typeof value==='string').map((value:string)=><li>{value}</li>)}</ul>}
+      </article>)}
+      <aside class="flex flex-col justify-between gap-6 bg-[var(--ink)] p-6 text-white sm:p-8">
+        <p class="text-sm leading-relaxed text-slate-200">{c.deliverablesNote}</p>
+        <div>
+          <p class="font-medium">{c.authorityNote}</p>
+          <p class="mt-3 text-sm text-slate-300">{c.accreditationNote}</p>
+        </div>
+      </aside>
     </div>
   </section>}
-  {['home','projects'].includes(page) && <section class="section" id="team-experience">
-    <div class="container-page">
-      <p class="category-tag">{c.done}</p>
-      <h2 class="mt-3">{c.doneTitle}</h2>
-      <CaseCards locale={locale} />
+
+  {['home','projects'].includes(page) && <section class="row" id="team-experience" aria-labelledby="cases-title">
+    <div class="grid border-b border-[var(--rule)] lg:grid-cols-[1fr_2fr]">
+      <p class="mono-label cell border-b lg:border-b-0 lg:border-e">{c.done}</p>
+      <h2 id="cases-title" class="statement cell">{c.doneTitle}</h2>
+    </div>
+    <CaseCards locale={locale} />
+  </section>}
+
+  {page==='home' && <section class="row" aria-labelledby="benefits-title">
+    <div class="grid border-b border-[var(--rule)] lg:grid-cols-[1fr_2fr]">
+      <p class="mono-label cell border-b lg:border-b-0 lg:border-e">{c.ui.benefitsLabel}</p>
+      <h2 id="benefits-title" class="statement cell">{c.benefitsTitle}</h2>
+    </div>
+    <div class="grid gap-px bg-[var(--rule)] md:grid-cols-2 lg:grid-cols-4">
+      {c.benefits.map((item,index) => <article class="bg-[var(--paper)] p-6 sm:p-8"><p class="mono-label">{pad(index+1)}</p><h3 class="mt-8">{item.title}</h3><p class="mt-3 text-[var(--ink-soft)]">{item.text}</p></article>)}
     </div>
   </section>}
-  {page==='home' && <section class="section">
-    <div class="container-page">
-      <h2>{c.benefitsTitle}</h2>
-      <div class="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {c.benefits.map(item => <article><h3>{item.title}</h3><p class="mt-3 text-[#475569]">{item.text}</p></article>)}
-      </div>
-    </div>
+
+  {['home','about'].includes(page) && team.length>0 && <section class="row"><div class="cell border-b"><h2 class="statement">{c.teamTitle}</h2></div><div class="grid gap-px bg-[var(--rule)] md:grid-cols-3">{team.map(person=><article class="bg-[var(--paper)] p-6 sm:p-8"><h3>{person.name}</h3><p class="mt-3 text-[var(--ink-soft)]">{person.roles[locale]}</p></article>)}</div></section>}
+
+  {page==='partner' && <section class="row grid lg:grid-cols-[1fr_2fr]">
+    <div class="cell border-b lg:border-b-0 lg:border-e"><p class="mono-label">{c.held}</p><h2 class="statement mt-4">{c.exclusionsTitle}</h2></div>
+    <ul>{c.exclusions.map((text,index) => <li class="grid grid-cols-[1fr_auto] border-b border-[var(--rule)] last:border-b-0"><span class="p-6 font-medium sm:px-8">{text}</span><span class="mono-label flex w-20 items-center justify-center border-s border-[var(--rule)]" aria-hidden="true">{pad(index+1)}</span></li>)}</ul>
   </section>}
-  {['home','about'].includes(page) && team.length>0 && <section class="section border-y border-[#e2e5eb] bg-white"><div class="container-page"><h2>{c.teamTitle}</h2><div class="mt-8 grid gap-8 md:grid-cols-3">{team.map(person=><article><h3>{person.name}</h3><p class="mt-3">{person.roles[locale]}</p></article>)}</div></div></section>}
-  {page==='partner' && <section class="section border-y border-[#e2e5eb] bg-[#eaf0f7]">
-    <div class="container-page max-w-4xl">
-      <p class="category-tag">{c.held}</p>
-      <h2 class="mt-3">{c.exclusionsTitle}</h2>
-      <ul class="mt-6 list-disc space-y-3 ps-6">{c.exclusions.map(text => <li>{text}</li>)}</ul>
-    </div>
-  </section>}
-  {page==='contact' && <section class="section"><dl class="container-page grid gap-8 md:grid-cols-3">
-    <div><dt class="font-semibold">{c.emailLabel}</dt><dd class="mt-2"><a dir="ltr" class="underline" href={`mailto:${BRAND.email}`}>{BRAND.email}</a></dd></div>
-    <div><dt class="font-semibold">{c.phoneLabel}</dt><dd class="mt-2"><a dir="ltr" class="underline" href={`tel:${BRAND.phone}`}>{BRAND.phone}</a></dd></div>
-    <div><dt class="font-semibold">{c.location}</dt><dd class="mt-2">{BRAND.address[locale]}</dd></div>
+
+  {page==='contact' && <section class="row"><dl class="grid md:grid-cols-3">
+    <div class="cell border-b md:border-b-0 md:border-e"><dt class="mono-label">{c.emailLabel}</dt><dd class="mt-4 text-lg"><a dir="ltr" class="underline decoration-[var(--signal)] underline-offset-4" href={`mailto:${BRAND.email}`}>{BRAND.email}</a></dd></div>
+    <div class="cell border-b md:border-b-0 md:border-e"><dt class="mono-label">{c.phoneLabel}</dt><dd class="mt-4 text-lg"><a dir="ltr" class="underline decoration-[var(--signal)] underline-offset-4" href={`tel:${BRAND.phone}`}>{BRAND.phone}</a></dd></div>
+    <div class="cell"><dt class="mono-label">{c.location}</dt><dd class="mt-4 text-lg">{BRAND.address[locale]}</dd></div>
   </dl></section>}
-  {hasForm && <section class="section" id="partner-form">
-    <div class="container-page max-w-4xl">
-      <h2>{c.form.title}</h2>
-      <p class="mt-4 text-[#475569]">{c.form.intro}</p>
-      <div class="mt-8"><ContactForm locale={locale} /></div>
+
+  {hasForm ? <section class="row grid lg:grid-cols-[1fr_1.6fr]" id="partner-form" aria-labelledby="form-title">
+    <div class="cell blueprint border-b lg:border-b-0 lg:border-e">
+      <p class="mono-label">{c.ui.footerContact}</p>
+      <h2 id="form-title" class="statement mt-4">{c.form.title}</h2>
+      <p class="lede mt-5">{c.form.intro}</p>
+      <p class="mono-label mt-10">{c.emailLabel}</p>
+      <p class="mt-2"><a class="underline decoration-[var(--signal)] underline-offset-4" href={`mailto:${BRAND.email}`}><bdi dir="ltr">{BRAND.email}</bdi></a></p>
+    </div>
+    <div class="cell"><ContactForm locale={locale} /></div>
+  </section> : <section class="row" aria-labelledby="cta-title">
+    <div class="relative grid lg:grid-cols-[1fr_2.6fr_1fr]">
+      <p class="mono-label absolute start-4 top-3" aria-hidden="true"><bdi dir="ltr">[0, 246]</bdi></p>
+      <div class="hidden border-e border-[var(--rule)] lg:block"></div>
+      <div class="px-5 pb-6 pt-16 text-center sm:px-10 sm:pt-20">
+        <h2 id="cta-title" class="statement mx-auto max-w-2xl">{c.ui.ctaTitle}</h2>
+        <p class="lede mx-auto mt-5 max-w-xl">{c.ui.ctaText}</p>
+        <a class="btn-primary mt-8" data-partner-cta="discussion" href={`/${locale}/contact/`}>{c.primary}<span class="btn-arrow"><svg class="flip-rtl" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d={arrow} /></svg></span></a>
+        <PlantDrawing class="mx-auto mt-12 block h-auto w-full max-w-2xl" />
+      </div>
+      <div class="hidden border-s border-[var(--rule)] lg:block"></div>
     </div>
   </section>}
+
+  </div>
 </Base>

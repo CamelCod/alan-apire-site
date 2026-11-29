@@ -13,7 +13,7 @@ if (page === 'industries') return Astro.redirect(`/${locale}/services/`,301);
 ---
 {isPolicy ? <Base locale={locale} page={page}>
   <PageHero eyebrow={t.label} title={t.title} subtitle={t.description} />
-  <section class="section">
-    <div class="container-page prose-tight max-w-3xl"><p>{t.description}</p></div>
+  <section class="shell border-b border-[var(--rule)]">
+    <div class="prose-tight max-w-3xl px-5 py-12 sm:px-10"><p>{t.description}</p></div>
   </section>
 </Base> : <PartnerSite locale={locale} page={page} />}
