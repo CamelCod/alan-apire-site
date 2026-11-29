@@ -10,7 +10,7 @@ const BRAND_DIR = resolve(ROOT, 'public/brand');
 
 mkdirSync(BRAND_DIR, { recursive: true });
 
-const THEMES = ['home', 'services', 'projects'];
+const THEMES = ['home', 'services', 'projects', 'about', 'contact'];
 const WIDTHS = [640, 1024, 1920, 3840];
 
 for (const theme of THEMES) {

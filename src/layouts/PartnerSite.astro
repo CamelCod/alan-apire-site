@@ -17,7 +17,6 @@ const team=approvedTeam();
 const hasForm=['home','contact','partner'].includes(page);
 const capabilityStems = ['district-heating-pipes', 'boiler-plant-room', 'plate-heat-exchangers', 'buried-storage-tanks', 'services-environmental-studies'] as const;
 const discussionUrl=hasForm ? '#partner-form' : `/${locale}/contact/`;
-const dirSuffix = locale === 'ar' ? 'rtl' : 'ltr';
 
 const HERO_IMAGES: Partial<Record<PageKey, HeroImageSource>> = {
   home: {
@@ -45,7 +44,7 @@ const HERO_IMAGES: Partial<Record<PageKey, HeroImageSource>> = {
     caption: c.illustrationCaption,
   },
   about: {
-    srcBase: '/brand/hero-4k-projects',
+    srcBase: '/brand/hero-4k-about',
     widths: [640, 1024, 1920, 3840],
     fallbackWidth: 1920,
     width: 3840,
@@ -81,7 +80,7 @@ const HERO_IMAGES: Partial<Record<PageKey, HeroImageSource>> = {
     caption: c.illustrationCaption,
   },
   contact: {
-    srcBase: '/brand/hero-4k-projects',
+    srcBase: '/brand/hero-4k-contact',
     widths: [640, 1024, 1920, 3840],
     fallbackWidth: 1920,
     width: 3840,
