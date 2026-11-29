@@ -24,7 +24,8 @@
   },
   "devDependencies": {
     "playwright": "^1.61.0",
-    "puppeteer": "^25.18.1"
+    "puppeteer": "^25.18.1",
+    "sharp": "^0.35.5"
   },
   "description": "Lean MVP trilingual (EN / AR-RTL / RU) static site built with **Astro + Tailwind + Markdown**, deployed to **Cloudflare Pages**. Implements the scope of the Alan Apire Lean MVP Quote: 10 pages × 3 languages, 10 project case studies, WhatsApp button, contact form, Google Maps, analytics, full SEO (hreflang, sitemap, robots, Open Graph).",
   "main": "index.js",

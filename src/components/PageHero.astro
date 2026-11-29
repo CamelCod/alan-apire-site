@@ -6,11 +6,13 @@ export interface HeroImageSource {
   width: number;
   height: number;
   mobileSrcBase?: string;
+  mobileWidth?: number;
   alt?: string;
   objectPosition?: string;
   flipRtl?: boolean;
   sizes?: string;
   avif?: boolean;
+  motion?: boolean;
   caption?: string;
 }
 
@@ -49,6 +51,7 @@ const bodyCopy = lead ?? subtitle;
 const isDark = theme === 'dark';
 const isCentered = align === 'center';
 const sizes = image?.sizes ?? '100vw';
+const mobileW = image?.mobileWidth ?? 640;
 const webpSrcset = image
   ? image.widths.map((w) => `${image.srcBase}-${w}.webp ${w}w`).join(', ')
   : '';
@@ -68,21 +71,21 @@ const avifSrcset =
       class="pointer-events-none absolute inset-0 -z-10 overflow-hidden forced-colors:hidden"
       aria-hidden={image.alt ? undefined : 'true'}
     >
-      <picture>
+      <picture class:list={[image.motion !== false && 'hero-motion-loop motion-reduce:animate-none']}>
         {image.mobileSrcBase && (
           <>
             {image.avif !== false && (
               <source
                 media="(max-width: 767px)"
                 type="image/avif"
-                srcset={`${image.mobileSrcBase}-640.avif 640w`}
+                srcset={`${image.mobileSrcBase}-${mobileW}.avif ${mobileW}w`}
                 sizes="100vw"
               />
             )}
             <source
               media="(max-width: 767px)"
               type="image/webp"
-              srcset={`${image.mobileSrcBase}-640.webp 640w`}
+              srcset={`${image.mobileSrcBase}-${mobileW}.webp ${mobileW}w`}
               sizes="100vw"
             />
           </>

@@ -20,9 +20,39 @@ function approvedJson(name:RecordName) {
 export function approvedPortfolio() {
   return approvedJson('portfolio.md');
 }
-export function approvedTeam():Array<{name:string;roles:Record<'en'|'ar'|'ru',string>}> {
-  const data=approvedJson('team-approved.md');
-  if(!Array.isArray(data)) return [];
-  return data.filter(item=>typeof item?.name==='string' && item.name.trim() &&
-    ['en','ar','ru'].every(locale=>typeof item?.roles?.[locale]==='string' && item.roles[locale].trim()));
+export type ApprovedTeamMember = {
+  name: string;
+  roles: Record<'en' | 'ar' | 'ru', string>;
+  bios: Record<'en' | 'ar' | 'ru', string>;
+  photo?: string;
+  photoFallback?: string;
+  width?: number;
+  height?: number;
+};
+
+export function approvedTeam(): ApprovedTeamMember[] {
+  const data = approvedJson('team-approved.md');
+  if (!Array.isArray(data)) return [];
+  const locales = ['en', 'ar', 'ru'] as const;
+  return data
+    .filter(
+      (item) =>
+        typeof item?.name === 'string' &&
+        item.name.trim() &&
+        locales.every((locale) => typeof item?.roles?.[locale] === 'string' && item.roles[locale].trim()) &&
+        locales.every((locale) => typeof item?.bios?.[locale] === 'string' && item.bios[locale].trim()),
+    )
+    .map((item) => {
+      const hasPhoto = typeof item?.photo === 'string' && item.photo.trim().startsWith('/');
+      const hasFallback = typeof item?.photoFallback === 'string' && item.photoFallback.trim().startsWith('/');
+      return {
+        name: item.name.trim(),
+        roles: item.roles,
+        bios: item.bios,
+        ...(hasPhoto ? { photo: item.photo.trim() } : {}),
+        ...(hasFallback ? { photoFallback: item.photoFallback.trim() } : {}),
+        ...(typeof item?.width === 'number' && item.width > 0 ? { width: item.width } : {}),
+        ...(typeof item?.height === 'number' && item.height > 0 ? { height: item.height } : {}),
+      };
+    });
 }

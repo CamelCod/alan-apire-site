@@ -1,0 +1,164 @@
+[
+  {
+    "locale": "en",
+    "page": "about",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1468,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "about",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 373,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "contact",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1363,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "contact",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 332,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "projects",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1661,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "en",
+    "page": "projects",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 375,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "about",
+    "strategy": "mobile",
+    "perf": 99,
+    "lcpMs": 2109,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "about",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 489,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "contact",
+    "strategy": "mobile",
+    "perf": 99,
+    "lcpMs": 2113,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "contact",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 506,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "projects",
+    "strategy": "mobile",
+    "perf": 99,
+    "lcpMs": 2185,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ar",
+    "page": "projects",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 589,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "about",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1586,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "about",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 372,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "contact",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1505,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "contact",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 374,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "projects",
+    "strategy": "mobile",
+    "perf": 100,
+    "lcpMs": 1810,
+    "tbtMs": 0,
+    "cls": "0.000"
+  },
+  {
+    "locale": "ru",
+    "page": "projects",
+    "strategy": "desktop",
+    "perf": 100,
+    "lcpMs": 369,
+    "tbtMs": 0,
+    "cls": "0.000"
+  }
+]

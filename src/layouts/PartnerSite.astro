@@ -17,79 +17,78 @@ const team=approvedTeam();
 const hasForm=['home','contact','partner'].includes(page);
 const capabilityStems = ['district-heating-pipes', 'boiler-plant-room', 'plate-heat-exchangers', 'buried-storage-tanks', 'services-environmental-studies'] as const;
 const discussionUrl=hasForm ? '#partner-form' : `/${locale}/contact/`;
-const dirSuffix = locale === 'ar' ? 'rtl' : 'ltr';
 
 const HERO_IMAGES: Partial<Record<PageKey, HeroImageSource>> = {
   home: {
-    srcBase: '/brand/partner-hero-bg',
-    widths: [480, 768, 1024],
-    fallbackWidth: 1024,
-    width: 1024,
-    height: 576,
+    srcBase: '/brand/hero-4k-home',
+    widths: [640, 1024, 1920, 3840],
+    fallbackWidth: 1920,
+    width: 3840,
+    height: 2160,
     alt: '',
-    objectPosition: 'object-[68%_center] md:object-center',
+    objectPosition: 'object-[70%_center] md:object-center',
     sizes: '100vw',
+    motion: true,
     caption: c.illustrationCaption,
   },
   partner: {
-    srcBase: '/brand/partner-hero-bg',
-    widths: [480, 768, 1024],
-    fallbackWidth: 1024,
-    width: 1024,
-    height: 576,
+    srcBase: '/brand/hero-4k-home',
+    widths: [640, 1024, 1920, 3840],
+    fallbackWidth: 1920,
+    width: 3840,
+    height: 2160,
     alt: '',
-    objectPosition: 'object-[68%_center] md:object-center',
+    objectPosition: 'object-[70%_center] md:object-center',
     sizes: '100vw',
+    motion: true,
     caption: c.illustrationCaption,
   },
   about: {
-    srcBase: `/brand/about-hero-bg-${dirSuffix}`,
-    widths: [640, 1024, 1600],
-    fallbackWidth: 1600,
-    width: 1600,
-    height: 700,
-    mobileSrcBase: `/brand/about-hero-bg-mobile-${dirSuffix}`,
+    srcBase: '/brand/hero-4k-about',
+    widths: [640, 1024, 1920, 3840],
+    fallbackWidth: 1920,
+    width: 3840,
+    height: 2160,
     alt: '',
-    objectPosition: 'object-center',
-    flipRtl: false,
+    objectPosition: 'object-[70%_center] md:object-center',
     sizes: '100vw',
+    motion: true,
     caption: c.illustrationCaption,
   },
   services: {
-    srcBase: '/brand/services-hero-bg',
-    widths: [640, 1024, 1376],
-    fallbackWidth: 1376,
-    width: 1376,
-    height: 768,
+    srcBase: '/brand/hero-4k-services',
+    widths: [640, 1024, 1920, 3840],
+    fallbackWidth: 1920,
+    width: 3840,
+    height: 2160,
     alt: '',
-    objectPosition: 'object-[75%_center] md:object-center',
+    objectPosition: 'object-[72%_center] md:object-center',
     sizes: '100vw',
+    motion: true,
     caption: c.illustrationCaption,
   },
   projects: {
-    srcBase: `/brand/projects-hero-bg-${dirSuffix}`,
-    widths: [640, 1024, 1600],
-    fallbackWidth: 1600,
-    width: 1600,
-    height: 700,
-    mobileSrcBase: '/brand/projects-hero-bg-mobile',
+    srcBase: '/brand/hero-4k-projects',
+    widths: [640, 1024, 1920, 3840],
+    fallbackWidth: 1920,
+    width: 3840,
+    height: 2160,
     alt: '',
-    objectPosition: 'object-center',
-    flipRtl: false,
+    objectPosition: 'object-[70%_center] md:object-center',
     sizes: '100vw',
+    motion: true,
     caption: c.illustrationCaption,
   },
   contact: {
-    srcBase: `/brand/contact-hero-bg-${dirSuffix}`,
-    widths: [640, 1024, 1600],
-    fallbackWidth: 1600,
-    width: 1600,
-    height: 700,
-    mobileSrcBase: `/brand/contact-hero-bg-mobile-${dirSuffix}`,
+    srcBase: '/brand/hero-4k-contact',
+    widths: [640, 1024, 1920, 3840],
+    fallbackWidth: 1920,
+    width: 3840,
+    height: 2160,
     alt: '',
-    objectPosition: 'object-center',
-    flipRtl: false,
+    objectPosition: 'object-[70%_center] md:object-center',
     sizes: '100vw',
+    motion: true,
     caption: c.illustrationCaption,
   },
 };
@@ -97,20 +96,25 @@ const HERO_IMAGES: Partial<Record<PageKey, HeroImageSource>> = {
 const heroImage = HERO_IMAGES[page];
 const heroEyebrow = 'eyebrow' in hero ? hero.eyebrow : c.eyebrow;
 const heroCtas: HeroCta[] =
-  page === 'home' || page === 'about'
+  page === 'home'
     ? [
         { label: c.experienceCta, href: `/${locale}/projects/`, variant: 'primary', dataPartnerCta: 'experience' },
         { label: c.primary, href: discussionUrl, variant: 'outline', dataPartnerCta: 'discussion' },
       ]
-    : [
-        { label: c.primary, href: discussionUrl, variant: 'primary', dataPartnerCta: 'discussion' },
-        {
-          label: c.brief,
-          href: page === 'contact' ? '#capability-request' : `/${locale}/contact/#capability-request`,
-          variant: 'outline',
-          dataPartnerCta: 'brief',
-        },
-      ];
+    : page === 'about'
+      ? [
+          { label: c.primary, href: discussionUrl, variant: 'primary', dataPartnerCta: 'discussion' },
+          { label: c.experienceCta, href: `/${locale}/projects/`, variant: 'outline', dataPartnerCta: 'experience' },
+        ]
+      : [
+          { label: c.primary, href: discussionUrl, variant: 'primary', dataPartnerCta: 'discussion' },
+          {
+            label: c.brief,
+            href: page === 'contact' ? '#capability-request' : `/${locale}/contact/#capability-request`,
+            variant: 'outline',
+            dataPartnerCta: 'brief',
+          },
+        ];
 ---
 <Base locale={locale} page={page}>
   <PageHero
@@ -124,20 +128,94 @@ const heroCtas: HeroCta[] =
     theme="dark"
   />
   {page==='home' && proof.length>0 && <section class="border-b border-[#e2e5eb] bg-white py-6"><ul class="container-page flex flex-wrap gap-8">{proof.map((fact:string)=><li class="font-semibold">{fact}</li>)}</ul></section>}
-  {page==='about' && <section class="section"><div class="container-page grid gap-8 md:grid-cols-2">
-    <article class="card border-t-2 border-t-[#b08d57] text-start">
-      <p class="eyebrow border-s-2 border-[#b08d57] ps-3 text-[#78592b]">{c.aboutDubaiLabel}</p>
-      <h2 class="mt-4">{c.aboutDubaiTitle}</h2>
-      <p class="mt-4 text-[#475569]">{c.aboutDubaiText}</p>
-    </article>
-    <article class="card border-t-2 border-t-[#b08d57] text-start">
-      <p class="eyebrow border-s-2 border-[#b08d57] ps-3 text-[#78592b]">{c.aboutTeamLabel}</p>
-      <h2 class="mt-4">{c.aboutTeamTitle}</h2>
-      <p class="mt-4 text-[#475569]">{c.aboutTeamText}</p>
-    </article>
-    <p class="text-sm text-[#475569] md:col-span-2">{c.authorityNote}</p>
-    <p class="border-s-2 border-[#b08d57] ps-4 text-sm text-[#475569] md:col-span-2">{c.footerPrefix} {c.legalBoundary}</p>
-  </div></section>}
+  {page==='about' && <>
+    <section class="section">
+      <div class="container-page grid gap-8 md:grid-cols-2">
+        <article class="card border-t-2 border-t-[#b08d57] text-start">
+          <h2>{c.aboutPage.whoWeAre.title}</h2>
+          <p class="mt-4 text-[#475569]">{c.aboutPage.whoWeAre.text}</p>
+        </article>
+        <article class="card border-t-2 border-t-[#b08d57] text-start">
+          <h2>{c.aboutPage.background.title}</h2>
+          <p class="mt-4 text-[#475569]">{c.aboutPage.background.text}</p>
+          <p class="mt-4 border-s-2 border-[#b08d57] ps-3 text-sm text-[#475569]">{c.attribution}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section border-t border-[#e2e5eb] bg-white">
+      <div class="container-page text-start">
+        <h2>{c.aboutPage.whoWeSupport.title}</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          {c.aboutPage.whoWeSupport.items.map(item => (
+            <article class="card border-t-2 border-t-[#b08d57] text-start">
+              <h3 class="text-lg">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#475569]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section border-t border-[#e2e5eb]">
+      <div class="container-page max-w-4xl text-start">
+        <h2>{c.aboutPage.outsourceScope.title}</h2>
+        <ul class="mt-6 list-disc space-y-2.5 ps-6 text-[#1e293b]">
+          {c.aboutPage.outsourceScope.items.map(item => <li>{item}</li>)}
+        </ul>
+        <p class="mt-6 text-sm leading-relaxed text-[#475569]">{c.aboutPage.outsourceScope.note}</p>
+        <p class="mt-5">
+          <a class="font-semibold text-[#1e293b] underline decoration-[#b08d57] underline-offset-4 hover:text-[#78592b]" href={`/${locale}/services/`}>
+            {c.aboutPage.outsourceScope.servicesLink}
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section border-t border-[#e2e5eb] bg-white">
+      <div class="container-page text-start">
+        <h2>{c.aboutPage.whyOutsource.title}</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {c.aboutPage.whyOutsource.items.map(item => (
+            <article class="border-t-2 border-[#e2e5eb] pt-5 text-start">
+              <h3 class="text-lg">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#475569]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section border-t border-[#e2e5eb] bg-[#eaf0f7]">
+      <div class="container-page text-start">
+        <h2>{c.aboutPage.rolesLimits.title}</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-2">
+          <article class="card border-t-2 border-t-[#b08d57] text-start">
+            <h3 class="text-lg">{c.aboutPage.rolesLimits.alanpireTitle}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#475569]">{c.aboutPage.rolesLimits.alanpireText}</p>
+          </article>
+          <article class="card border-t-2 border-t-[#1e293b] text-start">
+            <h3 class="text-lg">{c.aboutPage.rolesLimits.partnerTitle}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#475569]">{c.aboutPage.rolesLimits.partnerText}</p>
+          </article>
+        </div>
+        <p class="mt-6 max-w-3xl font-medium text-[#1e293b]">{c.aboutPage.rolesLimits.text}</p>
+        <p class="mt-4 max-w-3xl text-sm text-[#475569]">{c.authorityNote}</p>
+        <p class="mt-2 max-w-3xl text-sm text-[#475569]">{c.accreditationNote}</p>
+        <p class="mt-4 border-s-2 border-[#b08d57] ps-4 text-sm text-[#475569]">{c.footerPrefix} {c.legalBoundary}</p>
+      </div>
+    </section>
+
+    <section class="section border-t border-[#e2e5eb] bg-white">
+      <div class="container-page max-w-3xl text-start">
+        <h2>{c.aboutPage.cta.title}</h2>
+        <p class="mt-4 text-[#475569]">{c.aboutPage.cta.text}</p>
+        <div class="mt-6">
+          <a class="btn-primary" href={discussionUrl} data-partner-cta="discussion">{c.primary}</a>
+        </div>
+      </div>
+    </section>
+  </>}
   {page==='partner' && <section class="section">
     <div class="container-page max-w-3xl text-start">
       <h2>{c.problemTitle}</h2>
@@ -211,7 +289,6 @@ const heroCtas: HeroCta[] =
       </div>
     </div>
   </section>}
-  {['home','about'].includes(page) && team.length>0 && <section class="section border-y border-[#e2e5eb] bg-white"><div class="container-page"><h2>{c.teamTitle}</h2><div class="mt-8 grid gap-8 md:grid-cols-3">{team.map(person=><article><h3>{person.name}</h3><p class="mt-3">{person.roles[locale]}</p></article>)}</div></div></section>}
   {page==='partner' && <section class="section border-y border-[#e2e5eb] bg-[#eaf0f7]">
     <div class="container-page max-w-4xl">
       <p class="category-tag">{c.held}</p>
@@ -219,11 +296,65 @@ const heroCtas: HeroCta[] =
       <ul class="mt-6 list-disc space-y-3 ps-6">{c.exclusions.map(text => <li>{text}</li>)}</ul>
     </div>
   </section>}
-  {page==='contact' && <section class="section"><dl class="container-page grid gap-8 md:grid-cols-3">
-    <div><dt class="font-semibold">{c.emailLabel}</dt><dd class="mt-2"><a dir="ltr" class="underline" href={`mailto:${BRAND.email}`}>{BRAND.email}</a></dd></div>
-    <div><dt class="font-semibold">{c.phoneLabel}</dt><dd class="mt-2"><a dir="ltr" class="underline" href={`tel:${BRAND.phone}`}>{BRAND.phone}</a></dd></div>
-    <div><dt class="font-semibold">{c.location}</dt><dd class="mt-2">{BRAND.address[locale]}</dd></div>
-  </dl></section>}
+  {page==='contact' && team.length>0 && <section id="key-personnel" class="border-b border-[#e2e5eb] bg-white">
+    <div class="border-b-2 border-[#b08d57] bg-[#0b1930] py-8 text-white">
+      <div class="container-page text-start">
+        <p class="eyebrow text-[#e2c896]">{c.contactPage.personnel.eyebrow}</p>
+        <h2 class="mt-2 text-white">{c.contactPage.personnel.title}</h2>
+      </div>
+    </div>
+    <div class="container-page py-12">
+      <div class:list={[
+        'grid gap-8',
+        team.length === 1 && 'mx-auto max-w-md',
+        team.length === 2 && 'mx-auto max-w-4xl md:grid-cols-2',
+        team.length >= 3 && 'md:grid-cols-2 lg:grid-cols-3',
+      ]}>
+        {team.map((person) => (
+          <article class="card flex flex-col border-t-2 border-t-[#b08d57] bg-white">
+            {person.photo && (
+              <div class="mx-auto w-44 overflow-hidden rounded-[2rem] border border-[#e2e5eb] bg-white">
+                <picture>
+                  <source srcset={person.photo} type="image/webp" />
+                  <img
+                    src={person.photoFallback ?? person.photo}
+                    alt={c.contactPage.personnel.portraitAlt.replace('{name}', person.name)}
+                    width={person.width ?? 390}
+                    height={person.height ?? 510}
+                    loading="lazy"
+                    decoding="async"
+                    class="block h-auto w-full object-contain"
+                  />
+                </picture>
+              </div>
+            )}
+            <div class="mt-5 text-center">
+              <h3 class="text-xl text-[#0b1930]" dir="ltr">{person.name}</h3>
+              <p class="mt-1.5 text-sm font-semibold text-[#78592b]">{person.roles[locale]}</p>
+              <div class="mx-auto my-4 h-0.5 w-10 bg-[#b08d57]" aria-hidden="true"></div>
+            </div>
+            <p class="text-start text-sm leading-relaxed text-[#475569]">{person.bios[locale]}</p>
+          </article>
+        ))}
+      </div>
+      {team.some((person) => person.bios.en.includes('NOPRIZ')) && (
+        <p class="mt-8 border-s-2 border-[#b08d57] ps-4 text-start text-sm text-[#475569]">
+          {c.contactPage.personnel.noprizNote}
+        </p>
+      )}
+    </div>
+  </section>}
+  {page==='contact' && <section class="section">
+    <div class="container-page text-start">
+      <p class="eyebrow border-s-2 border-[#b08d57] ps-3 text-[#78592b]">{c.contactPage.details.eyebrow}</p>
+      <h2 class="mt-3">{c.contactPage.details.title}</h2>
+      <dl class="mt-8 grid gap-8 md:grid-cols-3">
+        <div><dt class="font-semibold">{c.emailLabel}</dt><dd class="mt-2"><a dir="ltr" class="underline" href={`mailto:${BRAND.email}`}>{BRAND.email}</a></dd></div>
+        <div><dt class="font-semibold">{c.phoneLabel}</dt><dd class="mt-2"><a dir="ltr" class="underline" href={`tel:${BRAND.phone}`}>{BRAND.phone}</a></dd></div>
+        <div><dt class="font-semibold">{c.location}</dt><dd class="mt-2">{BRAND.address[locale]}</dd></div>
+      </dl>
+    </div>
+  </section>}
   {hasForm && <section class="section" id="partner-form">
     <div class="container-page max-w-4xl">
       <h2>{c.form.title}</h2>
