@@ -14,7 +14,8 @@
     "preview": "astro preview",
     "pages:preview": "npx wrangler pages dev dist",
     "pages:deploy": "npx wrangler pages deploy dist --project-name=alan-apire-site",
-    "astro": "astro"
+    "astro": "astro",
+    "new-case": "node scripts/new-case.mjs"
   },
   "dependencies": {
     "@customerio/cdp-analytics-browser": "^0.8.2",
