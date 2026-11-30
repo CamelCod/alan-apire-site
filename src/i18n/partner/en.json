@@ -101,5 +101,6 @@
   "scopeLabel":"Scope",
   "roleLabel":"Team role",
   "yearLabel":"Year / period",
-  "caseAction":"Discuss a similar project"
+  "caseAction":"Discuss a similar project",
+  "case":{"eyebrow": "Project experience", "glance": "At a glance", "location": "Location", "period": "Period", "role": "Team role", "scope": "Scope", "brief": "The brief", "work": "What the team did", "deliverables": "Deliverables", "deliverablesNone": "The source record does not list the team's detailed deliverables, so we don't show any.", "fits": "Useful if your package includes", "limits": "What this case does not claim", "cta": "Discuss a {discipline} package", "more": "More project experience", "all": "All project experience", "read": "Read the case", "disciplines": {"water-networks": "Water networks", "wastewater": "Wastewater", "pumping-pipelines": "Pumping and pipelines", "boiler-plant": "Boiler plant", "process-upgrades": "Process upgrades"}}
 }

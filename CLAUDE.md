@@ -33,10 +33,11 @@ There is no test framework or linter. Validate every change with `npm run build`
 - **Structured site copy** (`src/i18n/site.ts`, the largest file): `PILLARS`, `SECTORS`, `SECTOR_LABELS`, `STAGES`, `HOME`, `ABOUT`, `CONTACT_COPY`, `INDUSTRIES_COPY`, `PROJECTS_COPY`, `FOOTER_COPY` — all `Record<Locale, …>`. Layouts import from here; never hardcode copy in a layout.
 - **Case studies** (`src/content/projects/*.md`): filename `<locale>-<slug>.md`, three files per `translationKey`. `translationKey` links locales for hreflang siblings regardless of filename slug.
 
-### The `order` field is the publish switch
-- `order < 99` → published: shown on the homepage featured grid and included in the sitemap.
-- `order: 99` → draft placeholder: renders at its URL but is excluded from the homepage and `sitemap.xml` (`getCollection('projects', e => e.data.order < 99)` in both `Home.astro` and `sitemap.xml.ts`).
-- Current state: 6 published keys of 15 (`thermal-network` 0, `boiler-plant` 1, `pump-station` 1, `water-supply` 2, `oil-gas-coordination` 3, `uae-vendor-prequalification` 4 — note two share order 1); 9 placeholder keys with `order: 99` and "Case Study N — slug" titles awaiting client data (`infrastructure-utility`, `layout-space-planning`, `logistics-warehouse`, `manufacturing-process-flow`, `mep-coordination`, `operational-kpi`, `process-improvement`, `project-governance`, `technical-advisory`). Publishing a placeholder = lower its order to a free slot and replace the placeholder body.
+### Case studies follow one fixed framework
+- Read `docs/case-studies.md` first. Every case is frontmatter-only (body not rendered) with the same fields: `discipline` (one of the five offers), `title`, `summary`, `location`, `year`, `role`, `scope`, 2–4 `facts`, `brief`, `work`, `deliverables`, `fitsPackages`, `limits`, cover. Zod limits in `src/content.config.ts`.
+- Public only when `isPublishedCase` passes (`src/lib/case-publication.ts`): `order < 99`, `evidenceStatus: verified`, no `TO CONFIRM`/`TBC`, and the approved `content/<record>.md` names the `translationKey`. Otherwise no page, card or sitemap entry.
+- `assertConsistentCases` fails the build if a published key lacks EN/AR/RU or the locales differ in discipline, order, source record, fact count or deliverable count.
+- Start a case with `npm run new-case -- <slug> <discipline>`.
 
 ### SEO is centralized
 - `src/layouts/Base.astro`: `<html lang/dir>`, canonical, hreflang alternates + x-default, OG/Twitter, JSON-LD Organization + ProfessionalService, analytics script loading.
@@ -82,7 +83,7 @@ There is no test framework or linter. Validate every change with `npm run build`
 
 ## Adding content
 
-**Case study:** add `en-<slug>.md`, `ar-<slug>.md`, `ru-<slug>.md` sharing a `translationKey`; required frontmatter `title, summary, locale, translationKey` (`order` defaults to 99, i.e. draft). Place any cover image next to the files. Add the entry to `ABOUT`/`site.ts` listings only if it needs a curated mention — index and sitemap pick it up automatically.
+**Case study:** follow `docs/case-studies.md` (`npm run new-case -- <slug> <discipline>`, fill EN then AR/RU, approve the source record, set `order` and `evidenceStatus: verified`, run `npm run build`).
 
 **Page copy:** edit `src/i18n/pages.ts` for labels/titles/descriptions; `src/i18n/site.ts` for structured sections.
 

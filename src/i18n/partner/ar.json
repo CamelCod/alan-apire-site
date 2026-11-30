@@ -101,5 +101,6 @@
   "scopeLabel":"النطاق",
   "roleLabel":"دور الفريق",
   "yearLabel":"السنة / الفترة",
-  "caseAction":"ناقش مشروعاً مماثلاً"
+  "caseAction":"ناقش مشروعاً مماثلاً",
+  "case":{"eyebrow": "خبرة المشاريع", "glance": "لمحة سريعة", "location": "الموقع", "period": "الفترة", "role": "دور الفريق", "scope": "النطاق", "brief": "متطلبات المشروع", "work": "ما أنجزه الفريق", "deliverables": "المخرجات", "deliverablesNone": "لا يذكر السجل المصدر تفاصيل مخرجات الفريق، لذلك لا نعرضها.", "fits": "مفيد إذا كانت حزمتك تشمل", "limits": "ما لا يدّعيه هذا المثال", "cta": "ناقش حزمة {discipline}", "more": "المزيد من خبرة المشاريع", "all": "كل خبرة المشاريع", "read": "اقرأ المثال", "disciplines": {"water-networks": "شبكات المياه", "wastewater": "مياه الصرف", "pumping-pipelines": "الضخ وخطوط الأنابيب", "boiler-plant": "محطات الغلايات", "process-upgrades": "تحديث العمليات"}}
 }
