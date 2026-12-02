@@ -2,7 +2,7 @@
 title: Oil refinery modernisation
 summary: Modernisation of treatment units for a Russian industrial customer.
 scope: Hydrocracking and hydrotreating, catalytic cracking and delayed coking.
-role: Engineering team — modernisation scope described below
+role: "Engineering team: modernisation scope described below"
 year: 2023–2025
 location: Russia
 locale: en

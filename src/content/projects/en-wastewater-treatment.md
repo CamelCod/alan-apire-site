@@ -2,7 +2,7 @@
 title: Wastewater treatment facilities
 summary: Multi-stage wastewater treatment facilities for a Russian municipal or industrial customer.
 scope: Physical, biological and chemical treatment, UV disinfection and sludge handling.
-role: Engineering team — treatment scope described below
+role: "Engineering team: treatment scope described below"
 year: 2023–2025
 location: Russia
 locale: en
@@ -15,7 +15,7 @@ coverAlt: Circular settling tank at a wastewater treatment plant
 ---
 ## The brief
 
-The project aimed to protect health and support sanitary conditions through wastewater treatment.
+The customer needed wastewater treatment to protect public health and sanitary conditions.
 
 ## The solution described
 
